@@ -12,7 +12,7 @@ public class Offering implements Cloneable {
     private List&lt;Section&gt; sections;  
 
     /**
-     * Default constructor for Offering
+     * Default constructor for Offering.
      */
 <span class="fc" id="L17">    public Offering(){</span>
 <span class="fc" id="L18">        this.numEnrolled = 0;  </span>
@@ -21,10 +21,10 @@ public class Offering implements Cloneable {
 <span class="fc" id="L21">    }</span>
 
     /**
-     * Full constructor for Offering with manual input for capacity and enrollment
-     * @param sections
-     * @param offeringCapacity
-     * @param numEnrolled
+     * Full constructor for Offering with manual input for capacity and enrollment.
+     * @param sections sections of a course offering
+     * @param offeringCapacity the total capacity of the offering
+     * @param numEnrolled the total number of currently enrolled students
      */
 <span class="fc" id="L29">    public Offering(List&lt;Section&gt; sections, int offeringCapacity, int numEnrolled) {</span>
 <span class="fc" id="L30">        this.numEnrolled = numEnrolled;</span>
@@ -35,8 +35,8 @@ public class Offering implements Cloneable {
 
     /**
      * constructor for Offering with manual input for capacity, automatic calculation of enrollment
-     * @param sections
-     * @param offeringCapacity
+     * @param sections sections of a course offering
+     * @param offeringCapacity the total capacity of the offering
      */
 <span class="fc" id="L41">    public Offering(List&lt;Section&gt; sections, int offeringCapacity) {</span>
 <span class="fc" id="L42">        numEnrolled = 0; </span>
@@ -47,7 +47,7 @@ public class Offering implements Cloneable {
 
     /**
      * constructor for Offering with automatic calculation of capacity and enrollment
-     * @param sections
+     * @param sections sections of a course offering
      */
 <span class="fc" id="L52">    public Offering(List&lt;Section&gt; sections) {</span>
 <span class="fc" id="L53">        this.sections = sections;</span>
