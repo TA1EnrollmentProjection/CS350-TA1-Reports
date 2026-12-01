@@ -54,7 +54,7 @@ public class EnrollmentSummary {
 <span class="nc" id="L54">            int projection = projections.get(name);</span>
 <span class="nc" id="L55">            int capacity = course.getTotalEnrolledCapacity();</span>
 <span class="nc bnc" id="L56" title="All 2 branches missed.">            String asterisk = (projection &gt; capacity) ? &quot;*&quot; : &quot; &quot;;</span>
-<span class="nc" id="L57">            outSB.append(String.format(&quot;%s%6s  %10d  %9d  %d%n&quot;, asterisk, name, enrolled, projection, capacity));</span>
+<span class="nc" id="L57">            outSB.append(String.format(&quot;%s%-6s  %-10d  %-9d  %-3d%n&quot;, asterisk, name, enrolled, projection, capacity));</span>
 <span class="nc" id="L58">        }</span>
 <span class="nc" id="L59">        return outSB.toString();</span>
     }
