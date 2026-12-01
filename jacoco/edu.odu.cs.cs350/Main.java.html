@@ -44,8 +44,8 @@ import java.io.IOException;
         // Build the projection data using current and historic data
 <span class="nc" id="L45">        Projection enrollmentProjections = new Projection(currentData, historicData, lastDateOfCurrent);</span>
 
-        // Build a summary report with current enrollment and projections
-<span class="nc" id="L48">        double percentOfSemester = (lastSnapshotOfCurrent.getSnapshotSize() / historicData.getAverageSemesterLength()) * 100.0;</span>
+        // Build and print a summary report with current enrollment and projections
+<span class="nc" id="L48">        double percentOfSemester = (currentData.getDateIndex(lastDateOfCurrent) / historicData.getAverageSemesterLength()) * 100.0;</span>
 <span class="nc" id="L49">        String summaryReport = EnrollmentSummary.summaryReport(lastSnapshotOfCurrent, percentOfSemester, enrollmentProjections.getProjections());</span>
 <span class="nc" id="L50">        System.out.println(summaryReport);</span>
 
