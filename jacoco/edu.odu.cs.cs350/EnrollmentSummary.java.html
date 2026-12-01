@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EnrollmentSummary.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">EnrollmentSummary.java</span></div><h1>EnrollmentSummary.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350;
 
+import java.util.HashMap;
+
 public class EnrollmentSummary {
 
     private String courseName;
@@ -10,46 +12,51 @@ public class EnrollmentSummary {
     public EnrollmentSummary(String courseName,
                              int currentEnrollment,
                              int projectedEnrollment,
-<span class="fc" id="L13">                             int totalCap) {</span>
-<span class="fc" id="L14">        this.courseName = courseName;</span>
-<span class="fc" id="L15">        this.currentEnrollment = currentEnrollment;</span>
-<span class="fc" id="L16">        this.projectedEnrollment = projectedEnrollment;</span>
-<span class="fc" id="L17">        this.totalCap = totalCap;</span>
-<span class="fc" id="L18">    }</span>
+<span class="fc" id="L15">                             int totalCap) {</span>
+<span class="fc" id="L16">        this.courseName = courseName;</span>
+<span class="fc" id="L17">        this.currentEnrollment = currentEnrollment;</span>
+<span class="fc" id="L18">        this.projectedEnrollment = projectedEnrollment;</span>
+<span class="fc" id="L19">        this.totalCap = totalCap;</span>
+<span class="fc" id="L20">    }</span>
 
     public String getCourseName() {
-<span class="fc" id="L21">        return courseName;</span>
+<span class="fc" id="L23">        return courseName;</span>
     }
 
     public int getCurrentEnrollment() {
-<span class="fc" id="L25">        return currentEnrollment;</span>
+<span class="fc" id="L27">        return currentEnrollment;</span>
     }
 
     public int getProjectedEnrollment() {
-<span class="fc" id="L29">        return projectedEnrollment;</span>
+<span class="fc" id="L31">        return projectedEnrollment;</span>
     }
 
     public int getTotalCap() {
-<span class="fc" id="L33">        return totalCap;</span>
+<span class="fc" id="L35">        return totalCap;</span>
     }
 
     public boolean isOverCapacity() {
-<span class="fc bfc" id="L37" title="All 2 branches covered.">        return projectedEnrollment &gt; totalCap;</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">        return projectedEnrollment &gt; totalCap;</span>
     }
 
     public char getMarker() {
-<span class="fc bfc" id="L41" title="All 2 branches covered.">        return isOverCapacity() ? '*' : ' ';</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">        return isOverCapacity() ? '*' : ' ';</span>
     }
 
-    public static String summaryReport(SemesterSnapshot semester, int percent) {
-<span class="fc" id="L45">        final String header = &quot; Course  Enrollment  Projected  Cap&quot;;</span>
-<span class="fc" id="L46">        StringBuilder outSB = new StringBuilder();</span>
-<span class="fc" id="L47">        outSB.append(String.format(&quot;%s%% of enrollment period has elapsed.%n&quot;, percent));</span>
-<span class="fc" id="L48">        outSB.append(String.format(&quot;%s%n&quot;, header));</span>
-<span class="fc bfc" id="L49" title="All 2 branches covered.">        for (Course course : semester.getCourseList()) {</span>
-<span class="fc" id="L50">            outSB.append(String.format(&quot; %6s  %10d  %9s  %d%n&quot;, course.getCourseName(), course.getNumEnrolledStudents(), &quot;-&quot;, course.getTotalEnrolledCapacity()));</span>
-<span class="fc" id="L51">        }</span>
-<span class="fc" id="L52">        return outSB.toString();</span>
+    public static String summaryReport(SemesterSnapshot semester, double percent, HashMap&lt;String, Integer&gt; projections) {
+<span class="nc" id="L47">        final String header = &quot; Course  Enrollment  Projected  Cap&quot;;</span>
+<span class="nc" id="L48">        StringBuilder outSB = new StringBuilder();</span>
+<span class="nc" id="L49">        outSB.append(String.format(&quot;%.1f%% of enrollment period has elapsed.%n&quot;, percent));</span>
+<span class="nc" id="L50">        outSB.append(String.format(&quot;%s%n&quot;, header));</span>
+<span class="nc bnc" id="L51" title="All 2 branches missed.">        for (Course course : semester.getCourseList()) {</span>
+<span class="nc" id="L52">            String name = course.getCourseName();</span>
+<span class="nc" id="L53">            int enrolled = course.getNumEnrolledStudents();</span>
+<span class="nc" id="L54">            int projection = projections.get(name);</span>
+<span class="nc" id="L55">            int capacity = course.getTotalEnrolledCapacity();</span>
+<span class="nc bnc" id="L56" title="All 2 branches missed.">            String asterisk = (projection &gt; capacity) ? &quot;*&quot; : &quot; &quot;;</span>
+<span class="nc" id="L57">            outSB.append(String.format(&quot;%s%6s  %10d  %9d  %d%n&quot;, asterisk, name, enrolled, projection, capacity));</span>
+<span class="nc" id="L58">        }</span>
+<span class="nc" id="L59">        return outSB.toString();</span>
     }
 
 }

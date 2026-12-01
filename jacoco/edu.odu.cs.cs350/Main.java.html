@@ -26,24 +26,34 @@ import java.io.IOException;
 <span class="nc" id="L26">            System.exit(2);</span>
         }
 
-<span class="nc" id="L29">        String[] historicDirectories = historicPath.list();</span>
+<span class="nc" id="L29">        File[] historicDirectory = historicPath.listFiles((dir, name) -&gt; { return dir.isDirectory(); });</span>
+<span class="nc" id="L30">        String[] historicNames= new String[historicDirectory.length];</span>
 
-<span class="nc" id="L31">        HistoricEnrollment historicData = new HistoricEnrollment(historicDirectories);</span>
-<span class="nc" id="L32">        SemesterEnrollment currentData = new SemesterEnrollment(args[1]);</span>
-<span class="nc" id="L33">        SemesterSnapshot lastSnapshotOfCurrent = currentData.getSemesterSnapshot(currentData.getSnapshots().size() - 1);</span>
-<span class="nc" id="L34">        String lastDateOfCurrent = lastSnapshotOfCurrent.getDate();</span>
+<span class="nc bnc" id="L32" title="All 2 branches missed.">        for (int dir = 0; dir &lt; historicDirectory.length; dir++) {</span>
+<span class="nc" id="L33">            historicNames[dir] = historicDirectory[dir].getPath();</span>
+        }
 
-<span class="nc" id="L36">        Projection enrollmentProjections = new Projection(currentData, historicData, lastDateOfCurrent);</span>
+        // Build current and historic enrollment data
+<span class="nc" id="L37">        HistoricEnrollment historicData = new HistoricEnrollment(historicNames);</span>
+<span class="nc" id="L38">        SemesterEnrollment currentData = new SemesterEnrollment(args[1]);</span>
 
-        // Need to add projections functionality to EnrollmentSummary before moving forward.
+        // Get the date of the last reported snapshot of the current semester
+<span class="nc" id="L41">        SemesterSnapshot lastSnapshotOfCurrent = currentData.getSemesterSnapshot(currentData.getSnapshots().size() - 1);</span>
+<span class="nc" id="L42">        String lastDateOfCurrent = lastSnapshotOfCurrent.getDate();</span>
+
+        // Build the projection data using current and historic data
+<span class="nc" id="L45">        Projection enrollmentProjections = new Projection(currentData, historicData, lastDateOfCurrent);</span>
+
+        // Build a summary report with current enrollment and projections
+<span class="nc" id="L48">        double percentOfSemester = (lastSnapshotOfCurrent.getSnapshotSize() / historicData.getAverageSemesterLength()) * 100.0;</span>
+<span class="nc" id="L49">        String summaryReport = EnrollmentSummary.summaryReport(lastSnapshotOfCurrent, percentOfSemester, enrollmentProjections.getProjections());</span>
+<span class="nc" id="L50">        System.out.println(summaryReport);</span>
 
 
 
 
 
 
-
-        
         //////////////////////   Sprint 1 Code for Main   //////////////////////
         /*
         File testData = new File(&quot;src/main/data/test-data/sample-data.csv&quot;);
@@ -51,6 +61,6 @@ import java.io.IOException;
         System.out.println(EnrollmentSummary.summaryReport(testSnap, 10));
         System.exit(SnapshotReader.run(args));
         */
-<span class="nc" id="L54">    }</span>
+<span class="nc" id="L64">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
