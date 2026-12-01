@@ -15,10 +15,42 @@ import java.io.IOException;
      *             the directory path
      */
     public static void main(String[] args) throws IOException {
-<span class="nc" id="L18">        File testData = new File(&quot;src/main/data/test-data/sample-data.csv&quot;);</span>
-<span class="nc" id="L19">        SemesterSnapshot testSnap = SnapshotReader.readSemesterSnapshot(testData, &quot;sample-data&quot;);</span>
-<span class="nc" id="L20">        System.out.println(EnrollmentSummary.summaryReport(testSnap, 10));</span>
-<span class="nc" id="L21">        System.exit(SnapshotReader.run(args));</span>
-<span class="nc" id="L22">    }</span>
+<span class="nc bnc" id="L18" title="All 4 branches missed.">        if (args.length &lt; 1 || args.length &gt; 3) {</span>
+<span class="nc" id="L19">            System.err.println(&quot;Error: Usage format: /path/to/historic path/to/current date(optional)&quot;);</span>
+<span class="nc" id="L20">            System.exit(1);</span>
+        }
+
+<span class="nc" id="L23">        File historicPath = new File(args[0]);</span>
+<span class="nc bnc" id="L24" title="All 2 branches missed.">        if (!historicPath.isDirectory()) {</span>
+<span class="nc" id="L25">            System.err.println(&quot;Historic enrollment data is not in a valid path. Exiting program.&quot;);</span>
+<span class="nc" id="L26">            System.exit(2);</span>
+        }
+
+<span class="nc" id="L29">        String[] historicDirectories = historicPath.list();</span>
+
+<span class="nc" id="L31">        HistoricEnrollment historicData = new HistoricEnrollment(historicDirectories);</span>
+<span class="nc" id="L32">        SemesterEnrollment currentData = new SemesterEnrollment(args[1]);</span>
+<span class="nc" id="L33">        SemesterSnapshot lastSnapshotOfCurrent = currentData.getSemesterSnapshot(currentData.getSnapshots().size() - 1);</span>
+<span class="nc" id="L34">        String lastDateOfCurrent = lastSnapshotOfCurrent.getDate();</span>
+
+<span class="nc" id="L36">        Projection enrollmentProjections = new Projection(currentData, historicData, lastDateOfCurrent);</span>
+
+        // Need to add projections functionality to EnrollmentSummary before moving forward.
+
+
+
+
+
+
+
+        
+        //////////////////////   Sprint 1 Code for Main   //////////////////////
+        /*
+        File testData = new File(&quot;src/main/data/test-data/sample-data.csv&quot;);
+        SemesterSnapshot testSnap = SnapshotReader.readSemesterSnapshot(testData, &quot;sample-data&quot;);
+        System.out.println(EnrollmentSummary.summaryReport(testSnap, 10));
+        System.exit(SnapshotReader.run(args));
+        */
+<span class="nc" id="L54">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

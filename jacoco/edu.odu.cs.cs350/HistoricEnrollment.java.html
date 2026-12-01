@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HistoricEnrollment.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">HistoricEnrollment.java</span></div><h1>HistoricEnrollment.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350;
 
-import java.io.File;
-import java.util.List;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
+import java.util.List;
 
-
+/**
+ * HistoricEnrollment - Represents a collection of historic semester enrollment 
+ * data for all course enrollments from previous semesters.
+ * 
+ * @author David Ortiz
+ */
 public class HistoricEnrollment {
     // Data Members
     private final List&lt;SemesterEnrollment&gt; semesters;
@@ -14,32 +16,35 @@ public class HistoricEnrollment {
     /**
      * Default constructor for HistoricEnrollment.
      */
-<span class="fc" id="L17">    public HistoricEnrollment() {</span>
-<span class="fc" id="L18">        semesters = new ArrayList&lt;SemesterEnrollment&gt;();</span>
-<span class="fc" id="L19">    }</span>
+<span class="fc" id="L19">    public HistoricEnrollment() {</span>
+<span class="fc" id="L20">        semesters = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L21">    }</span>
 
     /**
      * Full constructor for HistoricEnrollment.
      */
-<span class="fc" id="L24">    public HistoricEnrollment(String[] directories) {</span>
-<span class="fc" id="L25">        semesters = new ArrayList&lt;SemesterEnrollment&gt;();</span>
-<span class="fc bfc" id="L26" title="All 2 branches covered.">        for (String directory : directories) {</span>
-<span class="fc" id="L27">            SemesterEnrollment semester = buildHistoricEnrollment(directory);</span>
-<span class="fc" id="L28">            semesters.add(semester);</span>
+<span class="fc" id="L26">    public HistoricEnrollment(String[] directories) {</span>
+<span class="fc" id="L27">        semesters = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L28" title="All 2 branches covered.">        for (String directory : directories) {</span>
+<span class="fc" id="L29">            SemesterEnrollment semester = buildHistoricEnrollment(directory);</span>
+<span class="fc" id="L30">            semesters.add(semester);</span>
         }
-<span class="fc" id="L30">    }</span>
+<span class="fc" id="L32">    }</span>
 
     /**
-     * Builds a SemesterEnrollment from a directory.
+     * Builds semester enrollment data from a directory.
+     * 
+     * @param directory directory filepath for enrollment data
+     * @return enrollment data for the given semester
      */
     private SemesterEnrollment buildHistoricEnrollment(String directory) {
-<span class="fc" id="L36">        SemesterEnrollment semester = null;</span>
+<span class="fc" id="L41">        SemesterEnrollment semester = null;</span>
         try {
-<span class="fc" id="L38">            semester = new SemesterEnrollment(directory);</span>
-<span class="nc" id="L39">        } catch (Exception e) {</span>
-<span class="nc" id="L40">            System.err.println(e);</span>
-<span class="fc" id="L41">        }</span>
-<span class="fc" id="L42">        return semester;</span>
+<span class="fc" id="L43">            semester = new SemesterEnrollment(directory);</span>
+<span class="fc" id="L44">        } catch (Exception e) {</span>
+<span class="fc" id="L45">            System.err.println(e);</span>
+<span class="fc" id="L46">        }</span>
+<span class="fc" id="L47">        return semester;</span>
     }
 
     /**
@@ -48,7 +53,17 @@ public class HistoricEnrollment {
      * @return number of semesters
      */
     public int getNumberOfSemesters() {
-<span class="fc" id="L51">        return semesters.size();</span>
+<span class="fc" id="L56">        return semesters.size();</span>
+    }
+
+    public double getAverageSemesterLength() {
+<span class="fc" id="L60">        int sum = 0;</span>
+<span class="fc bfc" id="L61" title="All 2 branches covered.">        for (SemesterEnrollment semester : semesters) {</span>
+<span class="fc" id="L62">            sum += semester.getSnapshots().size();</span>
+<span class="fc" id="L63">        }</span>
+
+<span class="fc" id="L65">        double averageLength = Math.round(sum / (double) getNumberOfSemesters());</span>
+<span class="fc" id="L66">        return averageLength;</span>
     }
 
     /**
@@ -57,24 +72,11 @@ public class HistoricEnrollment {
      * @return List of SemesterEnrollments
      */
     public List&lt;SemesterEnrollment&gt; getSemesters() {
-<span class="fc" id="L60">        return semesters;</span>
+<span class="fc" id="L75">        return semesters;</span>
     }
 
     public SemesterEnrollment getSemester(int index) {
-<span class="nc" id="L64">        return semesters.get(index);</span>
-    }
-
-    public Integer[][] getLastDayEnrollment() {
-<span class="nc" id="L68">        Integer[][] lastDayEnrollment = new Integer[semesters.size()][semesters.get(0).getSnapshots().get(0).getCourseList().size()];</span>
-<span class="nc bnc" id="L69" title="All 2 branches missed.">        for (int semester = 0; semester &lt; lastDayEnrollment.length; semester++) {</span>
-<span class="nc" id="L70">            List&lt;SemesterSnapshot&gt; snapshots = semesters.get(semester).getSnapshots();</span>
-<span class="nc bnc" id="L71" title="All 2 branches missed.">            for (int course = 0; course &lt; lastDayEnrollment[0].length; course++) {</span>
-<span class="nc" id="L72">                SemesterSnapshot lastSnap = snapshots.get(snapshots.size() - 1);</span>
-<span class="nc" id="L73">                Course lastDay = lastSnap.getCourse(lastSnap.getSnapshotSize() - 1);</span>
-<span class="nc" id="L74">                lastDayEnrollment[semester][course] = lastDay.getNumEnrolledStudents();</span>
-            }
-        }
-<span class="nc" id="L77">        return lastDayEnrollment;</span>
+<span class="nc" id="L79">        return semesters.get(index);</span>
     }
 
     /**
@@ -84,62 +86,15 @@ public class HistoricEnrollment {
      * @return true if found, otherwise false
      */
     public boolean contains(String semesterName) {
-<span class="fc bfc" id="L87" title="All 2 branches covered.">        for (SemesterEnrollment semester : semesters) {</span>
-<span class="fc bfc" id="L88" title="All 2 branches covered.">            if (semester.getSemesterCode().equals(semesterName)) {</span>
-<span class="fc" id="L89">                return true;</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">        for (SemesterEnrollment semester : semesters) {</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">            if (semester.getSemesterCode().equals(semesterName)) {</span>
+<span class="nc" id="L91">                return true;</span>
             }
-<span class="fc" id="L91">        }</span>
-<span class="fc" id="L92">        return false;</span>
+<span class="nc" id="L93">        }</span>
+<span class="fc" id="L94">        return false;</span>
     }
 
-    /**
-     * Computes projections for enrollment based on the historic enrollment data.
-     * 
-     * @return a map of courses to projected enrollment number
-     */
-    public HashMap&lt;String, Integer&gt; computeProjections() {
-<span class="fc" id="L101">        String[] courseNames = getAllCourseNames();</span>
-<span class="fc" id="L102">        Integer[] projectionNumbers = projectionComputations(courseNames.length);</span>
-<span class="fc" id="L103">        HashMap&lt;String, Integer&gt; projections = mergeNameAndProjection(courseNames, projectionNumbers);</span>
-<span class="fc" id="L104">        return projections;</span>
-    }
-
-    private String[] getAllCourseNames() {
-<span class="fc" id="L108">        String[] courseNames = new String[0];</span>
-<span class="fc bfc" id="L109" title="All 2 branches covered.">        for (SemesterEnrollment semester : semesters) {</span>
-<span class="fc" id="L110">            String[] tempNames = filterAllCourseNames(semester.getSnapshots());</span>
-<span class="pc bpc" id="L111" title="1 of 2 branches missed.">            if (tempNames.length &gt; courseNames.length) {</span>
-<span class="fc" id="L112">                courseNames = tempNames;</span>
-            }
-<span class="fc" id="L114">        }</span>
-<span class="fc" id="L115">        return courseNames;</span>
-    }
-
-    private String[] filterAllCourseNames(List&lt;SemesterSnapshot&gt; snapshots) {
-<span class="fc" id="L119">        List&lt;String&gt; courseNames = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L120" title="All 2 branches covered.">        for (SemesterSnapshot snapshot: snapshots) {</span>
-<span class="fc" id="L121">            List&lt;String&gt; tempList = snapshot.getCourseNameList();</span>
-<span class="fc bfc" id="L122" title="All 2 branches covered.">            if (tempList.size() &gt; courseNames.size()) {</span>
-<span class="fc" id="L123">                courseNames = tempList;</span>
-            }
-<span class="fc" id="L125">        }</span>
-<span class="fc" id="L126">        return courseNames.toArray(new String[courseNames.size()]);</span>
-    }
-
-    private Integer[] projectionComputations(int numberOfCourses) {
-<span class="fc" id="L130">        Integer[] projectionNumbers = new Integer[numberOfCourses];</span>
-<span class="fc bfc" id="L131" title="All 2 branches covered.">        for (int i = 0; i &lt; projectionNumbers.length; i++) {</span>
-<span class="fc" id="L132">            projectionNumbers[i] = 0;</span>
-        }
-<span class="fc" id="L134">        return projectionNumbers;</span>
-    }
-
-    private HashMap&lt;String, Integer&gt; mergeNameAndProjection(String[] names, Integer[] numbers) {
-<span class="fc" id="L138">        HashMap&lt;String, Integer&gt; tempNumbers = new HashMap&lt;&gt;();</span>
-<span class="fc bfc" id="L139" title="All 2 branches covered.">        for (int i = 0; i &lt; names.length; i++) {</span>
-<span class="fc" id="L140">            tempNumbers.put(names[i], numbers[i]);</span>
-        }
-<span class="fc" id="L142">        return tempNumbers;</span>
-    }
+    // Add equals and hashcode
+    
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
