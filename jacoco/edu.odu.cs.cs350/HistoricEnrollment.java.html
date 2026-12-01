@@ -41,8 +41,8 @@ public class HistoricEnrollment {
 <span class="fc" id="L41">        SemesterEnrollment semester = null;</span>
         try {
 <span class="fc" id="L43">            semester = new SemesterEnrollment(directory);</span>
-<span class="fc" id="L44">        } catch (Exception e) {</span>
-<span class="fc" id="L45">            System.err.println(e);</span>
+<span class="nc" id="L44">        } catch (Exception e) {</span>
+<span class="nc" id="L45">            System.err.println(e);</span>
 <span class="fc" id="L46">        }</span>
 <span class="fc" id="L47">        return semester;</span>
     }
@@ -76,7 +76,7 @@ public class HistoricEnrollment {
     }
 
     public SemesterEnrollment getSemester(int index) {
-<span class="nc" id="L79">        return semesters.get(index);</span>
+<span class="fc" id="L79">        return semesters.get(index);</span>
     }
 
     /**
@@ -87,10 +87,10 @@ public class HistoricEnrollment {
      */
     public boolean contains(String semesterName) {
 <span class="fc bfc" id="L89" title="All 2 branches covered.">        for (SemesterEnrollment semester : semesters) {</span>
-<span class="nc bnc" id="L90" title="All 2 branches missed.">            if (semester.getSemesterCode().equals(semesterName)) {</span>
-<span class="nc" id="L91">                return true;</span>
+<span class="fc bfc" id="L90" title="All 2 branches covered.">            if (semester.getSemesterCode().equals(semesterName)) {</span>
+<span class="fc" id="L91">                return true;</span>
             }
-<span class="nc" id="L93">        }</span>
+<span class="fc" id="L93">        }</span>
 <span class="fc" id="L94">        return false;</span>
     }
 
