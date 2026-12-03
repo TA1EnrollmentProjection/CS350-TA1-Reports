@@ -34,67 +34,99 @@ public class Section implements Cloneable {
 <span class="fc" id="L34">        this.CRN = CRN;</span>
 <span class="fc" id="L35">    }</span>
 
+    /**
+     * Obtains the name of the offering this section is a part of
+     * @return the cross list offering group
+     */
     public String getCrossListGroup(){
-<span class="fc" id="L38">        return crossListGroup; </span>
+<span class="fc" id="L42">        return crossListGroup; </span>
     }
 
+    /**
+     * Sets the cross list group the section is a part of to a desired name
+     * @param crossListGroup the desired name of the offering
+     */
     public void setCrossListGroup(String crossListGroup){
-<span class="fc" id="L42">        this.crossListGroup = crossListGroup; </span>
-<span class="fc" id="L43">    }</span>
-
-    public int getNumEnrolled(){
-<span class="fc" id="L46">        return numEnrolled;</span>
-    }
-
-    public void setNumEnrolled(int numberEnrolled){
-<span class="fc" id="L50">        this.numEnrolled = numberEnrolled;</span>
+<span class="fc" id="L50">        this.crossListGroup = crossListGroup; </span>
 <span class="fc" id="L51">    }</span>
 
-    public int getCrossListCapacity(){
-<span class="fc" id="L54">        return crossListCapacity;</span>
+    /**
+     * Obtains the number of students enrolled in this section
+     * @return the number of students enrolled
+     */
+    public int getNumEnrolled(){
+<span class="fc" id="L58">        return numEnrolled;</span>
     }
 
-    public void setCrossListCapacity(int crossListCapacity){
-<span class="fc" id="L58">        this.crossListCapacity = crossListCapacity; </span>
-<span class="fc" id="L59">    }</span>
-
-    public String getCRN(){
-<span class="fc" id="L62">        return CRN; </span>
-    }
-
-    public void setCRN(String CRN){
-<span class="fc" id="L66">        this.CRN = CRN; </span>
+    /**
+     * Sets the number of students enrolled to a desired amount
+     * @param numberEnrolled the number of students enrolled
+     */
+    public void setNumEnrolled(int numberEnrolled){
+<span class="fc" id="L66">        this.numEnrolled = numberEnrolled;</span>
 <span class="fc" id="L67">    }</span>
+
+    /**
+     * Obtains the capacity of students that can be enrolled in the section
+     * @return the total capacity
+     */
+    public int getCrossListCapacity(){
+<span class="fc" id="L74">        return crossListCapacity;</span>
+    }
+
+    /**
+     * Sets the total capacity to a desired amount
+     * @param crossListCapacity the capacity of students that can be enrolled in the section
+     */
+    public void setCrossListCapacity(int crossListCapacity){
+<span class="fc" id="L82">        this.crossListCapacity = crossListCapacity; </span>
+<span class="fc" id="L83">    }</span>
+
+    /**
+     * Gets the CRN name of the section
+     * @return the Course Registration Number of the section
+     */
+    public String getCRN(){
+<span class="fc" id="L90">        return CRN; </span>
+    }
+
+    /**
+     * Sets the CRN of a section to a desired name
+     * @param CRN the Course Registration Number of the section
+     */
+    public void setCRN(String CRN){
+<span class="fc" id="L98">        this.CRN = CRN; </span>
+<span class="fc" id="L99">    }</span>
 
     @Override 
     public boolean equals(Object obj) {
-<span class="pc bpc" id="L71" title="1 of 2 branches missed.">        if (obj instanceof Section) {</span>
-<span class="fc" id="L72">            Section s = (Section) obj;</span>
-<span class="fc bfc" id="L73" title="All 2 branches covered.">            if (!CRN.equals(s.CRN))</span>
-<span class="fc" id="L74">                return false;</span>
-<span class="pc bpc" id="L75" title="1 of 2 branches missed.">            return CRN == s.CRN;</span>
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">        if (obj instanceof Section) {</span>
+<span class="fc" id="L104">            Section s = (Section) obj;</span>
+<span class="fc bfc" id="L105" title="All 2 branches covered.">            if (!CRN.equals(s.CRN))</span>
+<span class="fc" id="L106">                return false;</span>
+<span class="pc bpc" id="L107" title="1 of 2 branches missed.">            return CRN == s.CRN;</span>
         } else
-<span class="nc" id="L77">            return false;</span>
+<span class="nc" id="L109">            return false;</span>
     }
 
     @Override 
     public int hashCode() {
-<span class="fc" id="L82">        return CRN.hashCode();</span>
+<span class="fc" id="L114">        return CRN.hashCode();</span>
     }
 
     @Override
     public String toString(){
-<span class="fc" id="L87">        String sectionString = (&quot;crossListGroup: &quot; + crossListGroup);</span>
-<span class="fc" id="L88">        sectionString += (&quot;\n&quot; + &quot;number enrolled: &quot; + numEnrolled);</span>
-<span class="fc" id="L89">        sectionString += (&quot;\n&quot; + &quot;total capacity: &quot; + crossListCapacity);</span>
-<span class="fc" id="L90">        sectionString += (&quot;\n&quot; + &quot;CRN: &quot; + CRN);</span>
-<span class="fc" id="L91">        return sectionString;</span>
+<span class="fc" id="L119">        String sectionString = (&quot;crossListGroup: &quot; + crossListGroup);</span>
+<span class="fc" id="L120">        sectionString += (&quot;\n&quot; + &quot;number enrolled: &quot; + numEnrolled);</span>
+<span class="fc" id="L121">        sectionString += (&quot;\n&quot; + &quot;total capacity: &quot; + crossListCapacity);</span>
+<span class="fc" id="L122">        sectionString += (&quot;\n&quot; + &quot;CRN: &quot; + CRN);</span>
+<span class="fc" id="L123">        return sectionString;</span>
     }
 
     @Override
     public Section clone() {
-<span class="fc" id="L96">        Section clone = new Section(this.crossListGroup, this.numEnrolled, this.crossListCapacity, this.CRN);</span>
-<span class="fc" id="L97">        return clone;</span>
+<span class="fc" id="L128">        Section clone = new Section(this.crossListGroup, this.numEnrolled, this.crossListCapacity, this.CRN);</span>
+<span class="fc" id="L129">        return clone;</span>
     }
    
 }
