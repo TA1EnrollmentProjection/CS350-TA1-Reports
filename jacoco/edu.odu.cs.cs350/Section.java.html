@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Section.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">Section.java</span></div><h1>Section.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350; 
 
 /**
-* Represents a course section with the offering it's under (crossListGroup), the number enrolled,
-* the capacity of the section, and the CRN.
+* Represents a course section with the offering it's under (crossListGroup), the number enrolled, the capacity of the section, and the CRN.
 **/
 public class Section implements Cloneable {
     private String crossListGroup;
@@ -11,122 +10,122 @@ public class Section implements Cloneable {
     private String CRN;
 
     /**
-    * Default constructor for Section
+    * Default constructor for Section.
     **/
-<span class="fc" id="L16">    public Section(){</span>
-<span class="fc" id="L17">        this.crossListGroup = &quot;&quot;;</span>
-<span class="fc" id="L18">        this.numEnrolled = 0;</span>
-<span class="fc" id="L19">        this.crossListCapacity = 0; </span>
-<span class="fc" id="L20">        this.CRN = &quot;&quot;;</span>
-<span class="fc" id="L21">    }</span>
+<span class="fc" id="L15">    public Section(){</span>
+<span class="fc" id="L16">        this.crossListGroup = &quot;&quot;;</span>
+<span class="fc" id="L17">        this.numEnrolled = 0;</span>
+<span class="fc" id="L18">        this.crossListCapacity = 0; </span>
+<span class="fc" id="L19">        this.CRN = &quot;&quot;;</span>
+<span class="fc" id="L20">    }</span>
 
     /**
-    * Full constructor for section
+    * Full constructor for section.
     * @param crossListGroup the offering the section is a part of
     * @param numberEnrolled the number of students enrolled in the section
     * @param crossListCapacity the capacity of students that can be enrolled in the section
     * @param CRN the Course Reference Number of the section 
     **/
-<span class="fc" id="L30">    public Section(String crossListGroup, int numberEnrolled, int crossListCapacity, String CRN) {</span>
-<span class="fc" id="L31">        this.crossListGroup = crossListGroup;</span>
-<span class="fc" id="L32">        this.numEnrolled = numberEnrolled;</span>
-<span class="fc" id="L33">        this.crossListCapacity = crossListCapacity;</span>
-<span class="fc" id="L34">        this.CRN = CRN;</span>
-<span class="fc" id="L35">    }</span>
+<span class="fc" id="L29">    public Section(String crossListGroup, int numberEnrolled, int crossListCapacity, String CRN) {</span>
+<span class="fc" id="L30">        this.crossListGroup = crossListGroup;</span>
+<span class="fc" id="L31">        this.numEnrolled = numberEnrolled;</span>
+<span class="fc" id="L32">        this.crossListCapacity = crossListCapacity;</span>
+<span class="fc" id="L33">        this.CRN = CRN;</span>
+<span class="fc" id="L34">    }</span>
 
     /**
-     * Obtains the name of the offering this section is a part of
+     * Obtains the name of the offering this section is a part of.
      * @return the cross list offering group
      */
     public String getCrossListGroup(){
-<span class="fc" id="L42">        return crossListGroup; </span>
+<span class="fc" id="L41">        return crossListGroup; </span>
     }
 
     /**
-     * Sets the cross list group the section is a part of to a desired name
+     * Sets the cross list group the section is a part of to a desired name.
      * @param crossListGroup the desired name of the offering
      */
     public void setCrossListGroup(String crossListGroup){
-<span class="fc" id="L50">        this.crossListGroup = crossListGroup; </span>
-<span class="fc" id="L51">    }</span>
+<span class="fc" id="L49">        this.crossListGroup = crossListGroup; </span>
+<span class="fc" id="L50">    }</span>
 
     /**
-     * Obtains the number of students enrolled in this section
+     * Obtains the number of students enrolled in this section.
      * @return the number of students enrolled
      */
     public int getNumEnrolled(){
-<span class="fc" id="L58">        return numEnrolled;</span>
+<span class="fc" id="L57">        return numEnrolled;</span>
     }
 
     /**
-     * Sets the number of students enrolled to a desired amount
+     * Sets the number of students enrolled to a desired amount.
      * @param numberEnrolled the number of students enrolled
      */
     public void setNumEnrolled(int numberEnrolled){
-<span class="fc" id="L66">        this.numEnrolled = numberEnrolled;</span>
-<span class="fc" id="L67">    }</span>
+<span class="fc" id="L65">        this.numEnrolled = numberEnrolled;</span>
+<span class="fc" id="L66">    }</span>
 
     /**
-     * Obtains the capacity of students that can be enrolled in the section
+     * Obtains the capacity of students that can be enrolled in the section.
      * @return the total capacity
      */
     public int getCrossListCapacity(){
-<span class="fc" id="L74">        return crossListCapacity;</span>
+<span class="fc" id="L73">        return crossListCapacity;</span>
     }
 
     /**
-     * Sets the total capacity to a desired amount
+     * Sets the total capacity to a desired amount.
      * @param crossListCapacity the capacity of students that can be enrolled in the section
      */
     public void setCrossListCapacity(int crossListCapacity){
-<span class="fc" id="L82">        this.crossListCapacity = crossListCapacity; </span>
-<span class="fc" id="L83">    }</span>
+<span class="fc" id="L81">        this.crossListCapacity = crossListCapacity; </span>
+<span class="fc" id="L82">    }</span>
 
     /**
-     * Gets the CRN name of the section
+     * Gets the CRN name of the section.
      * @return the Course Registration Number of the section
      */
     public String getCRN(){
-<span class="fc" id="L90">        return CRN; </span>
+<span class="fc" id="L89">        return CRN; </span>
     }
 
     /**
-     * Sets the CRN of a section to a desired name
+     * Sets the CRN of a section to a desired name.
      * @param CRN the Course Registration Number of the section
      */
     public void setCRN(String CRN){
-<span class="fc" id="L98">        this.CRN = CRN; </span>
-<span class="fc" id="L99">    }</span>
+<span class="fc" id="L97">        this.CRN = CRN; </span>
+<span class="fc" id="L98">    }</span>
 
     @Override 
     public boolean equals(Object obj) {
-<span class="pc bpc" id="L103" title="1 of 2 branches missed.">        if (obj instanceof Section) {</span>
-<span class="fc" id="L104">            Section s = (Section) obj;</span>
-<span class="fc bfc" id="L105" title="All 2 branches covered.">            if (!CRN.equals(s.CRN))</span>
-<span class="fc" id="L106">                return false;</span>
-<span class="pc bpc" id="L107" title="1 of 2 branches missed.">            return CRN == s.CRN;</span>
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">        if (obj instanceof Section) {</span>
+<span class="fc" id="L103">            Section s = (Section) obj;</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">            if (!CRN.equals(s.CRN))</span>
+<span class="fc" id="L105">                return false;</span>
+<span class="pc bpc" id="L106" title="1 of 2 branches missed.">            return CRN == s.CRN;</span>
         } else
-<span class="nc" id="L109">            return false;</span>
+<span class="nc" id="L108">            return false;</span>
     }
 
     @Override 
     public int hashCode() {
-<span class="fc" id="L114">        return CRN.hashCode();</span>
+<span class="fc" id="L113">        return CRN.hashCode();</span>
     }
 
     @Override
     public String toString(){
-<span class="fc" id="L119">        String sectionString = (&quot;crossListGroup: &quot; + crossListGroup);</span>
-<span class="fc" id="L120">        sectionString += (&quot;\n&quot; + &quot;number enrolled: &quot; + numEnrolled);</span>
-<span class="fc" id="L121">        sectionString += (&quot;\n&quot; + &quot;total capacity: &quot; + crossListCapacity);</span>
-<span class="fc" id="L122">        sectionString += (&quot;\n&quot; + &quot;CRN: &quot; + CRN);</span>
-<span class="fc" id="L123">        return sectionString;</span>
+<span class="fc" id="L118">        String sectionString = (&quot;crossListGroup: &quot; + crossListGroup);</span>
+<span class="fc" id="L119">        sectionString += (&quot;\n&quot; + &quot;number enrolled: &quot; + numEnrolled);</span>
+<span class="fc" id="L120">        sectionString += (&quot;\n&quot; + &quot;total capacity: &quot; + crossListCapacity);</span>
+<span class="fc" id="L121">        sectionString += (&quot;\n&quot; + &quot;CRN: &quot; + CRN);</span>
+<span class="fc" id="L122">        return sectionString;</span>
     }
 
     @Override
     public Section clone() {
-<span class="fc" id="L128">        Section clone = new Section(this.crossListGroup, this.numEnrolled, this.crossListCapacity, this.CRN);</span>
-<span class="fc" id="L129">        return clone;</span>
+<span class="fc" id="L127">        Section clone = new Section(this.crossListGroup, this.numEnrolled, this.crossListCapacity, this.CRN);</span>
+<span class="fc" id="L128">        return clone;</span>
     }
    
 }

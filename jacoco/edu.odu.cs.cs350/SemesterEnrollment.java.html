@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -13,7 +14,7 @@ import org.apache.logging.log4j.Logger;
  */
 public class SemesterEnrollment {
     //Logger Declaration
-<span class="fc" id="L16">    private static final Logger logger = LogManager.getLogger(SemesterEnrollment.class);</span>
+<span class="fc" id="L17">    private static final Logger logger = LogManager.getLogger(SemesterEnrollment.class);</span>
 
     //Data Members
     private String semesterCode;
@@ -22,64 +23,64 @@ public class SemesterEnrollment {
     /**
      * Default constructor for SemesterEnrollment.
      */
-<span class="fc" id="L25">    public SemesterEnrollment(){</span>
-<span class="fc" id="L26">        this.semesterCode = &quot;&quot;;</span>
-<span class="fc" id="L27">        this.snapshots = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L28">    }</span>
+<span class="fc" id="L26">    public SemesterEnrollment(){</span>
+<span class="fc" id="L27">        this.semesterCode = &quot;&quot;;</span>
+<span class="fc" id="L28">        this.snapshots = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L29">    }</span>
 
     /**
      * Full constructor for SemesterEnrollment.
      * @param directoryPath directory path to file with snapshots
      * @throws IOException 
      */
-<span class="fc" id="L35">    public SemesterEnrollment(String directoryPath) throws IOException {</span>
-<span class="fc" id="L36">        int directoryNameIndex = directoryPath.lastIndexOf(&quot;/&quot;) + 1;</span>
-<span class="fc" id="L37">        this.semesterCode = directoryPath.substring(directoryNameIndex);</span>
-<span class="fc" id="L38">        this.snapshots = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L39">        buildSemesterEnrollment(directoryPath);</span>
+<span class="fc" id="L36">    public SemesterEnrollment(String directoryPath) throws IOException {</span>
+<span class="fc" id="L37">        int directoryNameIndex = directoryPath.lastIndexOf(&quot;/&quot;) + 1;</span>
+<span class="fc" id="L38">        this.semesterCode = directoryPath.substring(directoryNameIndex);</span>
+<span class="fc" id="L39">        this.snapshots = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L40">        buildSemesterEnrollment(directoryPath);</span>
         // Add a .sort() to snapshots here to make sure they are date ordered properly
-<span class="fc" id="L41">        sort();</span>
-<span class="fc" id="L42">        logger.debug(&quot;Loaded {} snapshots for semester code: {}&quot;, snapshots.size(), semesterCode);</span>
-<span class="fc" id="L43">    }</span>
+<span class="fc" id="L42">        sort();</span>
+<span class="fc" id="L43">        logger.debug(&quot;Loaded {} snapshots for semester code: {}&quot;, snapshots.size(), semesterCode);</span>
+<span class="fc" id="L44">    }</span>
 
     /**
-     * Obtains the semester code of the semester enrollment
+     * Obtains the semester code of the semester enrollment.
      * @return the semester code
      */
     public String getSemesterCode() {
-<span class="fc" id="L50">        return semesterCode;</span>
+<span class="fc" id="L51">        return semesterCode;</span>
     }
 
     /**
-     * Obtains the list of semester snapshots in the semester enrollment
+     * Obtains the list of semester snapshots in the semester enrollment.
      * @return a list of semester snapshots
      */
     public List&lt;SemesterSnapshot&gt; getSnapshots() {
-<span class="fc" id="L58">        return snapshots;</span>
+<span class="fc" id="L59">        return snapshots;</span>
     }
 
     /**
-     * Changes the semester code
+     * Changes the semester code.
      * @param semesterCode The new code for the semester enrollment
      */
     public void setSemesterCode(String semesterCode) {
-<span class="fc" id="L66">        this.semesterCode = semesterCode;</span>
-<span class="fc" id="L67">    }</span>
+<span class="fc" id="L67">        this.semesterCode = semesterCode;</span>
+<span class="fc" id="L68">    }</span>
 
     /**
-     * Changes the list of semester snapshots
+     * Changes the list of semester snapshots.
      * @param snapshots the new list of snapshots for the semester enrollment
      */
     public void setSnapshots(List&lt;SemesterSnapshot&gt; snapshots) {
-<span class="fc" id="L74">        this.snapshots = snapshots;</span>
-<span class="fc" id="L75">    }</span>
+<span class="fc" id="L75">        this.snapshots = snapshots;</span>
+<span class="fc" id="L76">    }</span>
 
     /**
-     * Returns a specific semester snapshot in the list
+     * Returns a specific semester snapshot in the list.
      * @return a semester snapshot object
      */
     public SemesterSnapshot getSemesterSnapshot(int index) {
-<span class="fc" id="L82">        return snapshots.get(index);</span>
+<span class="fc" id="L83">        return snapshots.get(index);</span>
     }
 
     
@@ -90,102 +91,102 @@ public class SemesterEnrollment {
      * @throws IOException
      */
     public int getDateIndex(String date) throws IOException{
-<span class="fc" id="L93">        int dateIndex = -1;</span>
-<span class="pc bpc" id="L94" title="1 of 2 branches missed.">        for (int index = 0; index &lt; snapshots.size(); index++) {</span>
-<span class="fc" id="L95">            SemesterSnapshot tempSnapshot = snapshots.get(index);</span>
-<span class="fc bfc" id="L96" title="All 2 branches covered.">            if (tempSnapshot.getDate().equals(date)) {</span>
-<span class="fc" id="L97">                dateIndex = index + 1;</span>
-<span class="fc" id="L98">                break;</span>
+<span class="fc" id="L94">        int dateIndex = -1;</span>
+<span class="pc bpc" id="L95" title="1 of 2 branches missed.">        for (int index = 0; index &lt; snapshots.size(); index++) {</span>
+<span class="fc" id="L96">            SemesterSnapshot tempSnapshot = snapshots.get(index);</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">            if (tempSnapshot.getDate().equals(date)) {</span>
+<span class="fc" id="L98">                dateIndex = index + 1;</span>
+<span class="fc" id="L99">                break;</span>
             }
         }
-<span class="fc" id="L101">        return dateIndex;</span>
+<span class="fc" id="L102">        return dateIndex;</span>
     }
 
     /**
-     * Constructs a SemesterEnrollment object from a directory
+     * Constructs a SemesterEnrollment object from a directory.
      * @param directoryPath directory path to file with snapshots
      * @throws IOException
      */
     private void buildSemesterEnrollment(String directoryPath) throws IOException {
 
-<span class="fc" id="L111">        File directory = new File(directoryPath);</span>
-<span class="fc" id="L112">        File[] directoryFiles = directory.listFiles();</span>
+<span class="fc" id="L112">        File directory = new File(directoryPath);</span>
+<span class="fc" id="L113">        File[] directoryFiles = directory.listFiles();</span>
         
-<span class="fc" id="L114">        String startDate = &quot;&quot;;</span>
-<span class="fc" id="L115">        String endDate = &quot;&quot;;</span>
+<span class="fc" id="L115">        String startDate = &quot;&quot;;</span>
+<span class="fc" id="L116">        String endDate = &quot;&quot;;</span>
 
-<span class="fc bfc" id="L117" title="All 2 branches covered.">        for(File file : directoryFiles){</span>
-<span class="pc bpc" id="L118" title="1 of 4 branches missed.">            if(file.isFile() &amp;&amp; file.getName().equals(&quot;dates.txt&quot;)){</span>
+<span class="fc bfc" id="L118" title="All 2 branches covered.">        for(File file : directoryFiles){</span>
+<span class="pc bpc" id="L119" title="1 of 4 branches missed.">            if(file.isFile() &amp;&amp; file.getName().equals(&quot;dates.txt&quot;)){</span>
                 //I'll handle this handling later
-<span class="fc" id="L120">                Scanner fileScanner = new Scanner(file);</span>
-<span class="fc" id="L121">                startDate = fileScanner.nextLine();</span>
-<span class="fc" id="L122">                endDate = fileScanner.nextLine();</span>
-<span class="fc" id="L123">                fileScanner.close();</span>
+<span class="fc" id="L121">                Scanner fileScanner = new Scanner(file);</span>
+<span class="fc" id="L122">                startDate = fileScanner.nextLine();</span>
+<span class="fc" id="L123">                endDate = fileScanner.nextLine();</span>
+<span class="fc" id="L124">                fileScanner.close();</span>
             }
         }
 
-<span class="fc" id="L127">        selectFilesInDate(startDate, endDate, directoryFiles);</span>
+<span class="fc" id="L128">        selectFilesInDate(startDate, endDate, directoryFiles);</span>
         
-<span class="fc" id="L129">    }</span>
+<span class="fc" id="L130">    }</span>
 
     /**
-     * Adds file to snapshot if it is between certain dates
+     * Adds file to snapshot if it is between certain dates.
      * @param startDate date when Semester enrollment opens, collected from dates.txt
      * @param endDate date when Semester enrollment closes, collected from dates.txt
      * @param directoryFiles list of files in the directory
      * @throws IOException
      */
     private void selectFilesInDate(String startDate, String endDate, File[] directoryFiles) throws IOException {
-<span class="fc bfc" id="L139" title="All 2 branches covered.">        for(File file : directoryFiles){</span>
-<span class="fc" id="L140">            String fileName = file.getName().replace(&quot;.csv&quot;, &quot;&quot;);</span>
-<span class="pc bpc" id="L141" title="1 of 6 branches missed.">            if(file.isFile() &amp;&amp; file.getName().endsWith(&quot;.csv&quot;) &amp;&amp; isBetweenDates(fileName, startDate, endDate)){</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">        for(File file : directoryFiles){</span>
+<span class="fc" id="L141">            String fileName = file.getName().replace(&quot;.csv&quot;, &quot;&quot;);</span>
+<span class="pc bpc" id="L142" title="1 of 6 branches missed.">            if(file.isFile() &amp;&amp; file.getName().endsWith(&quot;.csv&quot;) &amp;&amp; isBetweenDates(fileName, startDate, endDate)){</span>
                 //More error handling for another day
-<span class="fc" id="L143">                SemesterSnapshot snapshot = SnapshotReader.readSemesterSnapshot(file, fileName);</span>
-<span class="fc" id="L144">                snapshots.add(snapshot);</span>
+<span class="fc" id="L144">                SemesterSnapshot snapshot = SnapshotReader.readSemesterSnapshot(file, fileName);</span>
+<span class="fc" id="L145">                snapshots.add(snapshot);</span>
             }
         }
-<span class="fc" id="L147">    }</span>
+<span class="fc" id="L148">    }</span>
 
     /**
-     * Checks if a file is between two dates
+     * Checks if a file is between two dates.
      * @param fileName date name of the file
      * @param startDate date when Semester enrollment opens, collected from dates.txt
      * @param endDate date when Semester enrollment closes, collected from dates.txt
      * @return
      */
     private boolean isBetweenDates(String fileName, String startDate, String endDate){
-<span class="fc" id="L157">        int fileDate = Integer.parseInt(fileName.replace(&quot;-&quot;, &quot;&quot;));</span>
-<span class="fc" id="L158">        int startNum = Integer.parseInt(startDate.replace(&quot;-&quot;, &quot;&quot;));</span>
-<span class="fc" id="L159">        int endNum = Integer.parseInt(endDate.replace(&quot;-&quot;, &quot;&quot;));</span>
-<span class="fc bfc" id="L160" title="All 4 branches covered.">        return fileDate &gt;= startNum &amp;&amp; fileDate &lt;= endNum;</span>
+<span class="fc" id="L158">        int fileDate = Integer.parseInt(fileName.replace(&quot;-&quot;, &quot;&quot;));</span>
+<span class="fc" id="L159">        int startNum = Integer.parseInt(startDate.replace(&quot;-&quot;, &quot;&quot;));</span>
+<span class="fc" id="L160">        int endNum = Integer.parseInt(endDate.replace(&quot;-&quot;, &quot;&quot;));</span>
+<span class="fc bfc" id="L161" title="All 4 branches covered.">        return fileDate &gt;= startNum &amp;&amp; fileDate &lt;= endNum;</span>
     }
 
     /**
      * Sorts the snapshots list by date in ascending order.
      */
     private void sort(){
-<span class="fc" id="L167">        snapshots.sort((s1, s2) -&gt; s1.getDate().compareTo(s2.getDate()));</span>
-<span class="fc" id="L168">    }</span>
+<span class="fc" id="L168">        snapshots.sort((s1, s2) -&gt; s1.getDate().compareTo(s2.getDate()));</span>
+<span class="fc" id="L169">    }</span>
 
     @Override 
     public String toString(){
-<span class="nc" id="L172">        String semesterEnrollmentString = (&quot;Semester Code: &quot; + semesterCode);</span>
-<span class="nc" id="L173">        semesterEnrollmentString += (&quot;\n&quot; + &quot;Number of Snapshots: &quot; + snapshots.size());</span>
-<span class="nc bnc" id="L174" title="All 2 branches missed.">        for(SemesterSnapshot snapshot : snapshots){</span>
-<span class="nc" id="L175">            semesterEnrollmentString += (&quot;\n&quot; + &quot;Snapshot Date: &quot; + snapshot.getDate());</span>
-<span class="nc" id="L176">        }</span>
-<span class="nc" id="L177">        return semesterEnrollmentString;</span>
+<span class="fc" id="L173">        String semesterEnrollmentString = (&quot;Semester Code: &quot; + semesterCode);</span>
+<span class="fc" id="L174">        semesterEnrollmentString += (&quot;\n&quot; + &quot;Number of Snapshots: &quot; + snapshots.size());</span>
+<span class="fc bfc" id="L175" title="All 2 branches covered.">        for(SemesterSnapshot snapshot : snapshots){</span>
+<span class="fc" id="L176">            semesterEnrollmentString += (&quot;\n&quot; + &quot;Snapshot Date: &quot; + snapshot.getDate());</span>
+<span class="fc" id="L177">        }</span>
+<span class="fc" id="L178">        return semesterEnrollmentString;</span>
     }
 
     @Override 
     public boolean equals(Object obj){
-<span class="pc bpc" id="L182" title="1 of 2 branches missed.">        if (obj instanceof SemesterEnrollment) {</span>
-<span class="fc" id="L183">            SemesterEnrollment se = (SemesterEnrollment) obj;</span>
-<span class="pc bpc" id="L184" title="1 of 2 branches missed.">            if (!semesterCode.equals(se.semesterCode))</span>
-<span class="nc" id="L185">                return false;</span>
-<span class="fc" id="L186">            return snapshots.equals(se.snapshots);</span>
+<span class="pc bpc" id="L183" title="1 of 2 branches missed.">        if (obj instanceof SemesterEnrollment) {</span>
+<span class="fc" id="L184">            SemesterEnrollment se = (SemesterEnrollment) obj;</span>
+<span class="pc bpc" id="L185" title="1 of 2 branches missed.">            if (!semesterCode.equals(se.semesterCode))</span>
+<span class="nc" id="L186">                return false;</span>
+<span class="fc" id="L187">            return snapshots.equals(se.snapshots);</span>
         } else
-<span class="nc" id="L188">            return false;</span>
+<span class="nc" id="L189">            return false;</span>
 
     }
 

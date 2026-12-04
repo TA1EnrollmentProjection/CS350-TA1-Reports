@@ -2,6 +2,7 @@
 
 import java.util.ArrayList;
 import java.util.List;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -10,7 +11,7 @@ import org.apache.logging.log4j.Logger;
 **/
 public class Offering implements Cloneable {
     //Logger Declaration
-<span class="fc" id="L13">    private static final Logger logger = LogManager.getLogger(Offering.class);</span>
+<span class="fc" id="L14">    private static final Logger logger = LogManager.getLogger(Offering.class);</span>
     //Data Members
     private int numEnrolled;
     private int offeringCapacity;
@@ -19,11 +20,11 @@ public class Offering implements Cloneable {
     /**
      * Default constructor for Offering.
      */
-<span class="fc" id="L22">    public Offering(){</span>
-<span class="fc" id="L23">        this.numEnrolled = 0;  </span>
-<span class="fc" id="L24">        this.offeringCapacity = 0; </span>
-<span class="fc" id="L25">        this.sections = new ArrayList&lt;&gt;(); </span>
-<span class="fc" id="L26">    }</span>
+<span class="fc" id="L23">    public Offering(){</span>
+<span class="fc" id="L24">        this.numEnrolled = 0;  </span>
+<span class="fc" id="L25">        this.offeringCapacity = 0; </span>
+<span class="fc" id="L26">        this.sections = new ArrayList&lt;&gt;(); </span>
+<span class="fc" id="L27">    }</span>
 
     /**
      * Full constructor for Offering with manual input for capacity and enrollment.
@@ -31,141 +32,141 @@ public class Offering implements Cloneable {
      * @param offeringCapacity the total capacity of the offering
      * @param numEnrolled the total number of currently enrolled students
      */
-<span class="fc" id="L34">    public Offering(List&lt;Section&gt; sections, int offeringCapacity, int numEnrolled) {</span>
-<span class="fc" id="L35">        this.numEnrolled = numEnrolled;</span>
-<span class="fc" id="L36">        this.offeringCapacity = offeringCapacity;</span>
-<span class="fc" id="L37">        this.sections = sections; </span>
+<span class="fc" id="L35">    public Offering(List&lt;Section&gt; sections, int offeringCapacity, int numEnrolled) {</span>
+<span class="fc" id="L36">        this.numEnrolled = numEnrolled;</span>
+<span class="fc" id="L37">        this.offeringCapacity = offeringCapacity;</span>
+<span class="fc" id="L38">        this.sections = sections; </span>
 
-<span class="fc" id="L39">    }</span>
+<span class="fc" id="L40">    }</span>
 
     /**
-     * constructor for Offering with manual input for capacity, automatic calculation of enrollment
+     * constructor for Offering with manual input for capacity, automatic calculation of enrollment.
      * @param sections sections of a course offering
      * @param offeringCapacity the total capacity of the offering
      */
-<span class="fc" id="L46">    public Offering(List&lt;Section&gt; sections, int offeringCapacity) {</span>
-<span class="fc" id="L47">        numEnrolled = 0; </span>
-<span class="fc" id="L48">        this.offeringCapacity = offeringCapacity;</span>
-<span class="fc" id="L49">        this.sections = sections;</span>
-<span class="fc" id="L50">        totalSectionEnrollment();</span>
-<span class="fc" id="L51">    }</span>
+<span class="fc" id="L47">    public Offering(List&lt;Section&gt; sections, int offeringCapacity) {</span>
+<span class="fc" id="L48">        numEnrolled = 0; </span>
+<span class="fc" id="L49">        this.offeringCapacity = offeringCapacity;</span>
+<span class="fc" id="L50">        this.sections = sections;</span>
+<span class="fc" id="L51">        totalSectionEnrollment();</span>
+<span class="fc" id="L52">    }</span>
 
     /**
-     * constructor for Offering with automatic calculation of capacity and enrollment
+     * constructor for Offering with automatic calculation of capacity and enrollment.
      * @param sections sections of a course offering
      */
-<span class="fc" id="L57">    public Offering(List&lt;Section&gt; sections) {</span>
-<span class="fc" id="L58">        this.sections = sections;</span>
-<span class="fc" id="L59">        totalSectionCapacity();</span>
-<span class="fc" id="L60">        totalSectionEnrollment();</span>
-<span class="fc" id="L61">    }</span>
+<span class="fc" id="L58">    public Offering(List&lt;Section&gt; sections) {</span>
+<span class="fc" id="L59">        this.sections = sections;</span>
+<span class="fc" id="L60">        totalSectionCapacity();</span>
+<span class="fc" id="L61">        totalSectionEnrollment();</span>
+<span class="fc" id="L62">    }</span>
 
     /**
-     * obtains the number of students enrolled in the Offering
+     * obtains the number of students enrolled in the Offering.
      * @return the number of students enrolled
      */
     public int getNumEnrolled(){
-<span class="fc" id="L68">        return numEnrolled;</span>
+<span class="fc" id="L69">        return numEnrolled;</span>
     }
 
     /**
-     * Sets the total number of students enrolled in an offering to a certain amount
+     * Sets the total number of students enrolled in an offering to a certain amount.
      * @param numEnrolled the desired number of total enrollment
      */
     public void setNumEnrolled(int numEnrolled){
-<span class="fc" id="L76">        this.numEnrolled = numEnrolled;</span>
-<span class="fc" id="L77">    }</span>
+<span class="fc" id="L77">        this.numEnrolled = numEnrolled;</span>
+<span class="fc" id="L78">    }</span>
 
     /**
-     * Obtains the total capacity of the offering
+     * Obtains the total capacity of the offering.
      * @return the total capacity
      */
     public int getOfferingCapacity(){
-<span class="fc" id="L84">        return offeringCapacity;</span>
+<span class="fc" id="L85">        return offeringCapacity;</span>
     }
 
     /**
-     * Sets the total capacity of the offering to a desired amount
+     * Sets the total capacity of the offering to a desired amount.
      * @param offeringCapacity
      */
     public void setOfferingCapacity(int offeringCapacity){
-<span class="fc" id="L92">        this.offeringCapacity = offeringCapacity;</span>
-<span class="fc" id="L93">    }</span>
+<span class="fc" id="L93">        this.offeringCapacity = offeringCapacity;</span>
+<span class="fc" id="L94">    }</span>
 
     /**
-     * Gets the list of sections that are a part of the offering
+     * Gets the list of sections that are a part of the offering.
      * @return a list of sections
      */
     public List&lt;Section&gt; getSections(){
-<span class="fc" id="L100">        return sections; </span>
+<span class="fc" id="L101">        return sections; </span>
     }
 
     /**
      * Calculates the enrollment of an Offering by summing the enrollment of all sections.
      */
     private void totalSectionEnrollment(){
-<span class="fc" id="L107">        int sum = 0;</span>
-<span class="fc bfc" id="L108" title="All 2 branches covered.">        for(Section section : sections) {</span>
-<span class="fc" id="L109">            sum += section.getNumEnrolled();</span>
-<span class="fc" id="L110">        }</span>
-<span class="fc bfc" id="L111" title="All 2 branches covered.">        if (sum &gt; offeringCapacity) {</span>
-<span class="fc" id="L112">            logger.warn(&quot;Number enrolled is greater than capacity&quot;);</span>
-<span class="fc" id="L113">            setNumEnrolled(offeringCapacity);</span>
+<span class="fc" id="L108">        int sum = 0;</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">        for(Section section : sections) {</span>
+<span class="fc" id="L110">            sum += section.getNumEnrolled();</span>
+<span class="fc" id="L111">        }</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">        if (sum &gt; offeringCapacity) {</span>
+<span class="fc" id="L113">            logger.warn(&quot;Number enrolled is greater than capacity&quot;);</span>
+<span class="fc" id="L114">            setNumEnrolled(offeringCapacity);</span>
         } else {
-<span class="fc" id="L115">            setNumEnrolled(sum);</span>
+<span class="fc" id="L116">            setNumEnrolled(sum);</span>
         }
-<span class="fc" id="L117">    }</span>
+<span class="fc" id="L118">    }</span>
 
     /**
      * Calculates the capacity of an Offering by summing the capacity of all sections.
      */
     private void totalSectionCapacity(){
-<span class="fc" id="L123">        int sum = 0;</span>
-<span class="fc bfc" id="L124" title="All 2 branches covered.">        for(Section section : sections) {</span>
-<span class="fc" id="L125">            sum += section.getCrossListCapacity();</span>
-<span class="fc" id="L126">        }</span>
-<span class="fc" id="L127">        setOfferingCapacity(sum);</span>
+<span class="fc" id="L124">        int sum = 0;</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">        for(Section section : sections) {</span>
+<span class="fc" id="L126">            sum += section.getCrossListCapacity();</span>
+<span class="fc" id="L127">        }</span>
+<span class="fc" id="L128">        setOfferingCapacity(sum);</span>
     
 
-<span class="fc" id="L130">    }</span>
+<span class="fc" id="L131">    }</span>
 
     @Override
     public Offering clone() {
-<span class="fc" id="L134">        List&lt;Section&gt; cloneSection = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L135" title="All 2 branches covered.">        for (Section sect : sections) {</span>
-<span class="fc" id="L136">            cloneSection.add(sect.clone());</span>
-<span class="fc" id="L137">        }</span>
-<span class="fc" id="L138">        return new Offering(cloneSection, this.offeringCapacity, this.numEnrolled);</span>
+<span class="fc" id="L135">        List&lt;Section&gt; cloneSection = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">        for (Section sect : sections) {</span>
+<span class="fc" id="L137">            cloneSection.add(sect.clone());</span>
+<span class="fc" id="L138">        }</span>
+<span class="fc" id="L139">        return new Offering(cloneSection, this.offeringCapacity, this.numEnrolled);</span>
     }
 
     @Override 
     public boolean equals(Object obj){
-<span class="pc bpc" id="L143" title="1 of 2 branches missed.">        if (obj instanceof Offering) {</span>
-<span class="fc" id="L144">            Offering o = (Offering) obj;</span>
-<span class="pc bpc" id="L145" title="1 of 2 branches missed.">            if (!sections.equals(o.sections))</span>
-<span class="nc" id="L146">                return false;</span>
-<span class="pc bpc" id="L147" title="1 of 4 branches missed.">            return offeringCapacity == o.offeringCapacity &amp;&amp; numEnrolled == o.numEnrolled;</span>
+<span class="pc bpc" id="L144" title="1 of 2 branches missed.">        if (obj instanceof Offering) {</span>
+<span class="fc" id="L145">            Offering o = (Offering) obj;</span>
+<span class="pc bpc" id="L146" title="1 of 2 branches missed.">            if (!sections.equals(o.sections))</span>
+<span class="nc" id="L147">                return false;</span>
+<span class="pc bpc" id="L148" title="1 of 4 branches missed.">            return offeringCapacity == o.offeringCapacity &amp;&amp; numEnrolled == o.numEnrolled;</span>
         } else
-<span class="nc" id="L149">            return false;</span>
+<span class="nc" id="L150">            return false;</span>
     }
 
     @Override 
     public int hashCode() {
-<span class="fc" id="L154">        int result = 0;</span>
-<span class="fc bfc" id="L155" title="All 2 branches covered.">        for(Section section : sections) {</span>
-<span class="fc" id="L156">            result += section.hashCode();</span>
-<span class="fc" id="L157">        }</span>
-<span class="fc" id="L158">        result += Integer.hashCode(offeringCapacity);</span>
-<span class="fc" id="L159">        result += Integer.hashCode(numEnrolled);</span>
-<span class="fc" id="L160">        return result;</span>
+<span class="fc" id="L155">        int result = 0;</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">        for(Section section : sections) {</span>
+<span class="fc" id="L157">            result += section.hashCode();</span>
+<span class="fc" id="L158">        }</span>
+<span class="fc" id="L159">        result += Integer.hashCode(offeringCapacity);</span>
+<span class="fc" id="L160">        result += Integer.hashCode(numEnrolled);</span>
+<span class="fc" id="L161">        return result;</span>
     }
 
     @Override
     public String toString(){
-<span class="fc" id="L165">        String offeringString = (&quot;number enrolled: &quot; + numEnrolled);</span>
-<span class="fc" id="L166">        offeringString += (&quot;\n&quot; + &quot;offering capacity: &quot; + offeringCapacity);</span>
-<span class="fc" id="L167">        offeringString += (&quot;\n&quot; +&quot;offering name: &quot; + sections.get(0).getCrossListGroup()); </span>
-<span class="fc" id="L168">        return offeringString; </span>
+<span class="fc" id="L166">        String offeringString = (&quot;number enrolled: &quot; + numEnrolled);</span>
+<span class="fc" id="L167">        offeringString += (&quot;\n&quot; + &quot;offering capacity: &quot; + offeringCapacity);</span>
+<span class="fc" id="L168">        offeringString += (&quot;\n&quot; +&quot;offering name: &quot; + sections.get(0).getCrossListGroup()); </span>
+<span class="fc" id="L169">        return offeringString; </span>
     }
     
 
