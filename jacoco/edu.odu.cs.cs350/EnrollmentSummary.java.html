@@ -44,19 +44,19 @@ public class EnrollmentSummary {
     }
 
     public static String summaryReport(SemesterSnapshot semester, double percent, HashMap&lt;String, Integer&gt; projections) {
-<span class="nc" id="L47">        final String header = &quot; Course  Enrollment  Projected  Cap&quot;;</span>
-<span class="nc" id="L48">        StringBuilder outSB = new StringBuilder();</span>
-<span class="nc" id="L49">        outSB.append(String.format(&quot;%.1f%% of enrollment period has elapsed.%n&quot;, percent));</span>
-<span class="nc" id="L50">        outSB.append(String.format(&quot;%s%n&quot;, header));</span>
-<span class="nc bnc" id="L51" title="All 2 branches missed.">        for (Course course : semester.getCourseList()) {</span>
-<span class="nc" id="L52">            String name = course.getCourseName();</span>
-<span class="nc" id="L53">            int enrolled = course.getNumEnrolledStudents();</span>
-<span class="nc" id="L54">            int projection = projections.get(name);</span>
-<span class="nc" id="L55">            int capacity = course.getTotalEnrolledCapacity();</span>
-<span class="nc bnc" id="L56" title="All 2 branches missed.">            String asterisk = (projection &gt; capacity) ? &quot;*&quot; : &quot; &quot;;</span>
-<span class="nc" id="L57">            outSB.append(String.format(&quot;%s%-6s  %-10d  %-9d  %-3d%n&quot;, asterisk, name, enrolled, projection, capacity));</span>
-<span class="nc" id="L58">        }</span>
-<span class="nc" id="L59">        return outSB.toString();</span>
+<span class="fc" id="L47">        final String header = &quot; Course  Enrollment  Projected  Cap&quot;;</span>
+<span class="fc" id="L48">        StringBuilder outSB = new StringBuilder();</span>
+<span class="fc" id="L49">        outSB.append(String.format(&quot;%.1f%% of enrollment period has elapsed.%n&quot;, percent));</span>
+<span class="fc" id="L50">        outSB.append(String.format(&quot;%s%n&quot;, header));</span>
+<span class="fc bfc" id="L51" title="All 2 branches covered.">        for (Course course : semester.getCourseList()) {</span>
+<span class="fc" id="L52">            String name = course.getCourseName();</span>
+<span class="fc" id="L53">            int enrolled = course.getNumEnrolledStudents();</span>
+<span class="fc" id="L54">            int projection = projections.get(name);</span>
+<span class="fc" id="L55">            int capacity = course.getTotalEnrolledCapacity();</span>
+<span class="pc bpc" id="L56" title="1 of 2 branches missed.">            String asterisk = (projection &gt; capacity) ? &quot;*&quot; : &quot; &quot;;</span>
+<span class="fc" id="L57">            outSB.append(String.format(&quot;%s%-6s  %-10d  %-9d  %-3d%n&quot;, asterisk, name, enrolled, projection, capacity));</span>
+<span class="fc" id="L58">        }</span>
+<span class="fc" id="L59">        return outSB.toString();</span>
     }
 
 }
