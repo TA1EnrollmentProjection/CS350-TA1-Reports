@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Projection - Represents the projected number of students that will be enrolled in 
@@ -14,8 +16,10 @@ import java.util.List;
  * @author Mark Foust
  */
 public class Projection {
+    //Logger Declaration
+<span class="fc" id="L20">    private static final Logger logger = LogManager.getLogger(Projection.class);</span>
     // Data members
-<span class="fc" id="L18">    private final double LAST_DAY = 1.0;</span>
+<span class="fc" id="L22">    private final double LAST_DAY = 1.0;</span>
     private HashMap&lt;String, Integer&gt; projections;
 
 
@@ -28,10 +32,12 @@ public class Projection {
      * @param historic historical enrollment data
      * @param dayIndex index for the target date of semester data
      */
-<span class="fc" id="L31">    public Projection(SemesterEnrollment current, HistoricEnrollment historic, String date) throws IOException {</span>
-<span class="fc" id="L32">        double dateIndex = current.getDateIndex(date) / historic.getAverageSemesterLength();</span>
-<span class="fc" id="L33">        compute(current, historic, dateIndex);</span>
-<span class="fc" id="L34">    }</span>
+<span class="fc" id="L35">    public Projection(SemesterEnrollment current, HistoricEnrollment historic, String date) throws IOException {</span>
+<span class="fc" id="L36">        double dateIndex = current.getDateIndex(date) / historic.getAverageSemesterLength();</span>
+<span class="fc" id="L37">        compute(current, historic, dateIndex);</span>
+<span class="fc" id="L38">        logger.debug(&quot;Computed enrollment projections for date: {}&quot;, date);</span>
+<span class="fc" id="L39">        logger.debug(&quot;Calculated date index {}&quot;, dateIndex);</span>
+<span class="fc" id="L40">    }</span>
 
     /**
      * Returns a map of projected enrollments and course names.
@@ -39,7 +45,7 @@ public class Projection {
      * @return a map of projected enrollments and course names
      */
     public HashMap&lt;String, Integer&gt; getProjections() {
-<span class="fc" id="L42">        return projections;</span>
+<span class="fc" id="L48">        return projections;</span>
     }
     
     /**
@@ -50,13 +56,16 @@ public class Projection {
      * @param dayIndex index for the target date of semester data
      */
     private void compute(SemesterEnrollment current, HistoricEnrollment historic, double dayIndex) {
-<span class="fc" id="L53">        List&lt;String&gt; courseNames = getAllCourseNames(current.getSnapshots());</span>
-<span class="fc" id="L54">        Integer[] lastDayEnrollments = getHistoricEnrollments(courseNames, historic, LAST_DAY);</span>
-<span class="fc" id="L55">        Integer[] specificDayEnrollments = getHistoricEnrollments(courseNames, historic, dayIndex);</span>
-<span class="fc" id="L56">        Integer[] currentEnrollments = getCourseEnrollments(current, courseNames, LAST_DAY);</span>
-<span class="fc" id="L57">        Integer[] projectionNumbers = computeProjections(lastDayEnrollments, specificDayEnrollments, currentEnrollments);</span>
-<span class="fc" id="L58">        projections = mergeNameAndProjection(courseNames, projectionNumbers);</span>
-<span class="fc" id="L59">    }</span>
+<span class="fc" id="L59">        logger.debug(&quot;Starting Enrollment Projection Calculations.&quot;);</span>
+<span class="fc" id="L60">        List&lt;String&gt; courseNames = getAllCourseNames(current.getSnapshots());</span>
+<span class="fc" id="L61">        Integer[] lastDayEnrollments = getHistoricEnrollments(courseNames, historic, LAST_DAY);</span>
+<span class="fc" id="L62">        Integer[] specificDayEnrollments = getHistoricEnrollments(courseNames, historic, dayIndex);</span>
+<span class="fc" id="L63">        Integer[] currentEnrollments = getCourseEnrollments(current, courseNames, LAST_DAY);</span>
+<span class="fc" id="L64">        Integer[] projectionNumbers = computeProjections(lastDayEnrollments, specificDayEnrollments, currentEnrollments);</span>
+<span class="fc" id="L65">        projections = mergeNameAndProjection(courseNames, projectionNumbers);</span>
+<span class="fc" id="L66">        logger.debug(&quot;Completed Enrollment Projection Calculations for {} courses.&quot;, projections.size());</span>
+<span class="fc" id="L67">        logger.debug(&quot;Enrollment Projection Calculations: {}&quot;, projections);</span>
+<span class="fc" id="L68">    }</span>
 
     /**
      * Returns a list of all course names contained within a semester of enrollment data.
@@ -65,18 +74,18 @@ public class Projection {
      * @return list of all course names
      */
     private List&lt;String&gt; getAllCourseNames(List&lt;SemesterSnapshot&gt; snapshots) {
-<span class="fc" id="L68">        List&lt;String&gt; courseNames = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L69" title="All 2 branches covered.">        for (SemesterSnapshot snap : snapshots) {</span>
-<span class="fc" id="L70">            List&lt;Course&gt; courseList = snap.getCourseList();</span>
-<span class="fc" id="L71">            courseList.forEach((course) -&gt; {</span>
-<span class="fc" id="L72">                String courseName = course.getCourseName();</span>
-<span class="fc bfc" id="L73" title="All 2 branches covered.">                if (!courseNames.contains(courseName)) {</span>
-<span class="fc" id="L74">                    courseNames.add(courseName);</span>
+<span class="fc" id="L77">        List&lt;String&gt; courseNames = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L78" title="All 2 branches covered.">        for (SemesterSnapshot snap : snapshots) {</span>
+<span class="fc" id="L79">            List&lt;Course&gt; courseList = snap.getCourseList();</span>
+<span class="fc" id="L80">            courseList.forEach((course) -&gt; {</span>
+<span class="fc" id="L81">                String courseName = course.getCourseName();</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">                if (!courseNames.contains(courseName)) {</span>
+<span class="fc" id="L83">                    courseNames.add(courseName);</span>
                 }
-<span class="fc" id="L76">            });</span>
-<span class="fc" id="L77">        }</span>
-<span class="fc" id="L78">        Collections.sort(courseNames);</span>
-<span class="fc" id="L79">        return courseNames;</span>
+<span class="fc" id="L85">            });</span>
+<span class="fc" id="L86">        }</span>
+<span class="fc" id="L87">        Collections.sort(courseNames);</span>
+<span class="fc" id="L88">        return courseNames;</span>
     }
 
     /**
@@ -88,14 +97,14 @@ public class Projection {
      * @return an array of historic semester enrollment data
      */
     private Integer[] getHistoricEnrollments(List&lt;String&gt; courses, HistoricEnrollment historic, double dayIndex) {
-<span class="fc" id="L91">        int numberOfSemesters = historic.getNumberOfSemesters();</span>
-<span class="fc" id="L92">        int numberOfCourses = courses.size();</span>
-<span class="fc" id="L93">        List&lt;SemesterEnrollment&gt; semesters = historic.getSemesters();</span>
-<span class="fc" id="L94">        Integer[][] lastDayEnrollments = new Integer[numberOfSemesters][numberOfCourses];</span>
-<span class="fc bfc" id="L95" title="All 2 branches covered.">        for (int semester = 0; semester &lt; numberOfSemesters; semester++) {</span>
-<span class="fc" id="L96">            lastDayEnrollments[semester] = getCourseEnrollments(semesters.get(semester), courses, dayIndex);</span>
+<span class="fc" id="L100">        int numberOfSemesters = historic.getNumberOfSemesters();</span>
+<span class="fc" id="L101">        int numberOfCourses = courses.size();</span>
+<span class="fc" id="L102">        List&lt;SemesterEnrollment&gt; semesters = historic.getSemesters();</span>
+<span class="fc" id="L103">        Integer[][] lastDayEnrollments = new Integer[numberOfSemesters][numberOfCourses];</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">        for (int semester = 0; semester &lt; numberOfSemesters; semester++) {</span>
+<span class="fc" id="L105">            lastDayEnrollments[semester] = getCourseEnrollments(semesters.get(semester), courses, dayIndex);</span>
         }
-<span class="fc" id="L98">        return averageEnrollments(lastDayEnrollments);</span>
+<span class="fc" id="L107">        return averageEnrollments(lastDayEnrollments);</span>
     }
 
     /**
@@ -107,15 +116,15 @@ public class Projection {
      * @return an array of semester enrollment data
      */
     private Integer[] getCourseEnrollments(SemesterEnrollment semester, List&lt;String&gt; courses, double dayIndex) {
-<span class="fc" id="L110">        Integer[] enrollments = new Integer[courses.size()];</span>
-<span class="fc" id="L111">        List&lt;SemesterSnapshot&gt; snapshots = semester.getSnapshots();</span>
-<span class="fc" id="L112">        int desiredDate = (int) ((snapshots.size() - 1) * dayIndex);</span>
-<span class="fc" id="L113">        SemesterSnapshot desiredSnapshot = snapshots.get(desiredDate);</span>
-<span class="fc bfc" id="L114" title="All 2 branches covered.">        for (int course = 0; course &lt; courses.size(); course++) {</span>
-<span class="fc" id="L115">            int courseIndex = desiredSnapshot.findCourse(courses.get(course));</span>
-<span class="fc" id="L116">            enrollments[course] = isValidCourse(desiredSnapshot, courseIndex);</span>
+<span class="fc" id="L119">        Integer[] enrollments = new Integer[courses.size()];</span>
+<span class="fc" id="L120">        List&lt;SemesterSnapshot&gt; snapshots = semester.getSnapshots();</span>
+<span class="fc" id="L121">        int desiredDate = (int) ((snapshots.size() - 1) * dayIndex);</span>
+<span class="fc" id="L122">        SemesterSnapshot desiredSnapshot = snapshots.get(desiredDate);</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">        for (int course = 0; course &lt; courses.size(); course++) {</span>
+<span class="fc" id="L124">            int courseIndex = desiredSnapshot.findCourse(courses.get(course));</span>
+<span class="fc" id="L125">            enrollments[course] = isValidCourse(desiredSnapshot, courseIndex);</span>
         }
-<span class="fc" id="L118">        return enrollments;</span>
+<span class="fc" id="L127">        return enrollments;</span>
     }
 
     /**
@@ -127,11 +136,11 @@ public class Projection {
      * @return number of enrolled students
      */
     private int isValidCourse(SemesterSnapshot snapshot, int courseIndex) {
-<span class="pc bpc" id="L130" title="1 of 2 branches missed.">        if (courseIndex &gt;= 0) {</span>
-<span class="fc" id="L131">            Course desiredCourse = snapshot.getCourse(courseIndex);</span>
-<span class="fc" id="L132">            return desiredCourse.getNumEnrolledStudents();</span>
+<span class="pc bpc" id="L139" title="1 of 2 branches missed.">        if (courseIndex &gt;= 0) {</span>
+<span class="fc" id="L140">            Course desiredCourse = snapshot.getCourse(courseIndex);</span>
+<span class="fc" id="L141">            return desiredCourse.getNumEnrolledStudents();</span>
         } else {
-<span class="nc" id="L134">            return 0;</span>
+<span class="nc" id="L143">            return 0;</span>
         }
     }
 
@@ -142,14 +151,14 @@ public class Projection {
      * @return an array of averaged enrollment data
      */
     private Integer[] averageEnrollments(Integer[][] enrollments) {
-<span class="fc" id="L145">        int numberOfEnrollments = enrollments.length;</span>
-<span class="fc" id="L146">        Integer[] averagedEnrollments = new Integer[enrollments[0].length];</span>
-<span class="fc bfc" id="L147" title="All 2 branches covered.">        for (int index = 0; index &lt; averagedEnrollments.length; index++) {</span>
-<span class="fc" id="L148">            int sum = sumEnrollments(enrollments, index);</span>
-<span class="fc" id="L149">            double averaged = ((double) sum )/ numberOfEnrollments;</span>
-<span class="fc" id="L150">            averagedEnrollments[index] = (int) averaged;</span>
+<span class="fc" id="L154">        int numberOfEnrollments = enrollments.length;</span>
+<span class="fc" id="L155">        Integer[] averagedEnrollments = new Integer[enrollments[0].length];</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">        for (int index = 0; index &lt; averagedEnrollments.length; index++) {</span>
+<span class="fc" id="L157">            int sum = sumEnrollments(enrollments, index);</span>
+<span class="fc" id="L158">            double averaged = ((double) sum )/ numberOfEnrollments;</span>
+<span class="fc" id="L159">            averagedEnrollments[index] = (int) averaged;</span>
         }
-<span class="fc" id="L152">        return averagedEnrollments;</span>
+<span class="fc" id="L161">        return averagedEnrollments;</span>
     }
 
     /**
@@ -160,11 +169,11 @@ public class Projection {
      * @return
      */
     private int sumEnrollments(Integer[][] enrollments, int index) {
-<span class="fc" id="L163">        int sumTotal = 0;</span>
-<span class="fc bfc" id="L164" title="All 2 branches covered.">        for (Integer[] enrollment : enrollments) {</span>
-<span class="fc" id="L165">            sumTotal += enrollment[index];</span>
+<span class="fc" id="L172">        int sumTotal = 0;</span>
+<span class="fc bfc" id="L173" title="All 2 branches covered.">        for (Integer[] enrollment : enrollments) {</span>
+<span class="fc" id="L174">            sumTotal += enrollment[index];</span>
         }
-<span class="fc" id="L167">        return sumTotal;</span>
+<span class="fc" id="L176">        return sumTotal;</span>
     }
 
     /**
@@ -177,18 +186,18 @@ public class Projection {
      * @return an array of computed projections for the last day of current semester
      */
     private Integer[] computeProjections(Integer[] lastDay, Integer[] targetDay, Integer[] current) {
-<span class="fc" id="L180">        Integer[] projections = new Integer[current.length];</span>
-<span class="fc bfc" id="L181" title="All 2 branches covered.">        for (int index = 0; index &lt; projections.length; index++) {</span>
+<span class="fc" id="L189">        Integer[] projections = new Integer[current.length];</span>
+<span class="fc bfc" id="L190" title="All 2 branches covered.">        for (int index = 0; index &lt; projections.length; index++) {</span>
             // For testing/debugging purposes
             // System.out.printf(&quot;Before Comp Proj: Last: %d  Target: %d  Current: %d%n&quot;, lastDay[index], targetDay[index], current[index]);
 
-<span class="fc" id="L185">            double projection = ((double) (current[index]) / targetDay[index]) * lastDay[index];</span>
-<span class="fc" id="L186">            projections[index] = (int) Math.round(projection);</span>
+<span class="fc" id="L194">            double projection = ((double) (current[index]) / targetDay[index]) * lastDay[index];</span>
+<span class="fc" id="L195">            projections[index] = (int) Math.round(projection);</span>
 
             // For testing/debugging purposes
             // System.out.printf(&quot;Comp Proj: %d%n&quot;, projections[index]);
         }
-<span class="fc" id="L191">        return projections;</span>
+<span class="fc" id="L200">        return projections;</span>
     }
 
     /**
@@ -199,11 +208,11 @@ public class Projection {
      * @return a map of projected current semester enrollment data
      */
     private HashMap&lt;String, Integer&gt; mergeNameAndProjection(List&lt;String&gt; names, Integer[] numbers) {
-<span class="fc" id="L202">        HashMap&lt;String, Integer&gt; tempNumbers = new HashMap&lt;&gt;();</span>
-<span class="fc bfc" id="L203" title="All 2 branches covered.">        for (int i = 0; i &lt; names.size(); i++) {</span>
-<span class="fc" id="L204">            tempNumbers.put(names.get(i), numbers[i]);</span>
+<span class="fc" id="L211">        HashMap&lt;String, Integer&gt; tempNumbers = new HashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L212" title="All 2 branches covered.">        for (int i = 0; i &lt; names.size(); i++) {</span>
+<span class="fc" id="L213">            tempNumbers.put(names.get(i), numbers[i]);</span>
         }
-<span class="fc" id="L206">        return tempNumbers;</span>
+<span class="fc" id="L215">        return tempNumbers;</span>
     }
 }
 

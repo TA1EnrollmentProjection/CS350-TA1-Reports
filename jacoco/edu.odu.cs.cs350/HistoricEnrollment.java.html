@@ -2,6 +2,8 @@
 
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * HistoricEnrollment - Represents a collection of historic semester enrollment 
@@ -10,26 +12,28 @@ import java.util.List;
  * @author David Ortiz
  */
 public class HistoricEnrollment {
+    //Logger Declaration
+<span class="fc" id="L16">    private static final Logger logger = LogManager.getLogger(HistoricEnrollment.class);</span>
     // Data Members
     private final List&lt;SemesterEnrollment&gt; semesters;
 
     /**
      * Default constructor for HistoricEnrollment.
      */
-<span class="fc" id="L19">    public HistoricEnrollment() {</span>
-<span class="fc" id="L20">        semesters = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L21">    }</span>
+<span class="fc" id="L23">    public HistoricEnrollment() {</span>
+<span class="fc" id="L24">        semesters = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L25">    }</span>
 
     /**
      * Full constructor for HistoricEnrollment.
      */
-<span class="fc" id="L26">    public HistoricEnrollment(String[] directories) {</span>
-<span class="fc" id="L27">        semesters = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L28" title="All 2 branches covered.">        for (String directory : directories) {</span>
-<span class="fc" id="L29">            SemesterEnrollment semester = buildHistoricEnrollment(directory);</span>
-<span class="fc" id="L30">            semesters.add(semester);</span>
+<span class="fc" id="L30">    public HistoricEnrollment(String[] directories) {</span>
+<span class="fc" id="L31">        semesters = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        for (String directory : directories) {</span>
+<span class="fc" id="L33">            SemesterEnrollment semester = buildHistoricEnrollment(directory);</span>
+<span class="fc" id="L34">            semesters.add(semester);</span>
         }
-<span class="fc" id="L32">    }</span>
+<span class="fc" id="L36">    }</span>
 
     /**
      * Builds semester enrollment data from a directory.
@@ -38,13 +42,13 @@ public class HistoricEnrollment {
      * @return enrollment data for the given semester
      */
     private SemesterEnrollment buildHistoricEnrollment(String directory) {
-<span class="fc" id="L41">        SemesterEnrollment semester = null;</span>
+<span class="fc" id="L45">        SemesterEnrollment semester = null;</span>
         try {
-<span class="fc" id="L43">            semester = new SemesterEnrollment(directory);</span>
-<span class="nc" id="L44">        } catch (Exception e) {</span>
-<span class="nc" id="L45">            System.err.println(e);</span>
-<span class="fc" id="L46">        }</span>
-<span class="fc" id="L47">        return semester;</span>
+<span class="fc" id="L47">            semester = new SemesterEnrollment(directory);</span>
+<span class="nc" id="L48">        } catch (Exception e) {</span>
+<span class="nc" id="L49">            logger.error(&quot;Error: Unable to load semester data from directory: {}&quot;, directory, e);</span>
+<span class="fc" id="L50">        }</span>
+<span class="fc" id="L51">        return semester;</span>
     }
 
     /**
@@ -53,7 +57,7 @@ public class HistoricEnrollment {
      * @return number of semesters
      */
     public int getNumberOfSemesters() {
-<span class="fc" id="L56">        return semesters.size();</span>
+<span class="fc" id="L60">        return semesters.size();</span>
     }
 
     /**
@@ -62,12 +66,12 @@ public class HistoricEnrollment {
      * @return average semester length
      */
     public double getAverageSemesterLength() {
-<span class="fc" id="L65">        int sum = 0;</span>
-<span class="fc bfc" id="L66" title="All 2 branches covered.">        for (SemesterEnrollment semester : semesters) {</span>
-<span class="fc" id="L67">            sum += semester.getSnapshots().size();</span>
-<span class="fc" id="L68">        }</span>
-<span class="fc" id="L69">        double averageLength = Math.round(sum / (double) getNumberOfSemesters());</span>
-<span class="fc" id="L70">        return averageLength;</span>
+<span class="fc" id="L69">        int sum = 0;</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        for (SemesterEnrollment semester : semesters) {</span>
+<span class="fc" id="L71">            sum += semester.getSnapshots().size();</span>
+<span class="fc" id="L72">        }</span>
+<span class="fc" id="L73">        double averageLength = Math.round(sum / (double) getNumberOfSemesters());</span>
+<span class="fc" id="L74">        return averageLength;</span>
     }
 
     /**
@@ -76,7 +80,7 @@ public class HistoricEnrollment {
      * @return list of SemesterEnrollments
      */
     public List&lt;SemesterEnrollment&gt; getSemesters() {
-<span class="fc" id="L79">        return semesters;</span>
+<span class="fc" id="L83">        return semesters;</span>
     }
 
     /**
@@ -86,10 +90,10 @@ public class HistoricEnrollment {
      * @return specified SemesterEnrollment
      */
     public SemesterEnrollment getSemester(int index) {
-<span class="pc bpc" id="L89" title="1 of 4 branches missed.">        if (index &lt; 0 || index &gt;= semesters.size()) {</span>
-<span class="fc" id="L90">            return null;</span>
+<span class="pc bpc" id="L93" title="1 of 4 branches missed.">        if (index &lt; 0 || index &gt;= semesters.size()) {</span>
+<span class="fc" id="L94">            return null;</span>
         } else {
-<span class="fc" id="L92">            return semesters.get(index);</span>
+<span class="fc" id="L96">            return semesters.get(index);</span>
         }
     }
 
@@ -100,12 +104,12 @@ public class HistoricEnrollment {
      * @return true if found, otherwise false
      */
     public boolean contains(String semesterName) {
-<span class="fc bfc" id="L103" title="All 2 branches covered.">        for (SemesterEnrollment semester : semesters) {</span>
-<span class="fc bfc" id="L104" title="All 2 branches covered.">            if (semester.getSemesterCode().equals(semesterName)) {</span>
-<span class="fc" id="L105">                return true;</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">        for (SemesterEnrollment semester : semesters) {</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">            if (semester.getSemesterCode().equals(semesterName)) {</span>
+<span class="fc" id="L109">                return true;</span>
             }
-<span class="fc" id="L107">        }</span>
-<span class="fc" id="L108">        return false;</span>
+<span class="fc" id="L111">        }</span>
+<span class="fc" id="L112">        return false;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

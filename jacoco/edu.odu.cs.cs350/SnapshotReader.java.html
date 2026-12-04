@@ -8,6 +8,8 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.LinkedHashMap;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Locates and reads enrollment snapshot files.
@@ -15,7 +17,9 @@ import java.util.List;
  * Finds CSV snapshot files from a given directory,
  * reads their rows, and converts them into Section objects.
  */
-<span class="nc" id="L18">public class SnapshotReader {</span>
+<span class="nc" id="L20">public class SnapshotReader {</span>
+    //Logger Declaration
+<span class="fc" id="L22">    private static final Logger logger = LogManager.getLogger(SnapshotReader.class);</span>
 
     // CSV Column Positions
     private static final int CRN = 1;
@@ -36,32 +40,32 @@ import java.util.List;
      * @return 0 if arguments are valid, 1 otherwise
      */
     public static int run(String[] args) {
-<span class="fc" id="L39">        String directoryPath = getDirectory(args);</span>
+<span class="fc" id="L43">        String directoryPath = getDirectory(args);</span>
 
-<span class="fc bfc" id="L41" title="All 4 branches covered.">        if (directoryPath == null || directoryPath.isBlank()) {</span>
-<span class="fc" id="L42">            System.err.println(&quot;Error: No directory provided.&quot;);</span>
-<span class="fc" id="L43">            return 1;</span>
+<span class="fc bfc" id="L45" title="All 4 branches covered.">        if (directoryPath == null || directoryPath.isBlank()) {</span>
+<span class="fc" id="L46">            logger.error(&quot;Error: No directory provided.&quot;);</span>
+<span class="fc" id="L47">            return 1;</span>
         }
 
-<span class="fc" id="L46">        File directory = new File(directoryPath);</span>
+<span class="fc" id="L50">        File directory = new File(directoryPath);</span>
 
-<span class="fc bfc" id="L48" title="All 2 branches covered.">        if (!directory.isDirectory()) {</span>
-<span class="fc" id="L49">            System.err.println(&quot;Error: Invalid directory.&quot;);</span>
-<span class="fc" id="L50">            return 1;</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        if (!directory.isDirectory()) {</span>
+<span class="fc" id="L53">            logger.error(&quot;Error: Invalid directory.&quot;);</span>
+<span class="fc" id="L54">            return 1;</span>
         }
 
-<span class="fc" id="L53">        File[] csvFiles = getCSVFiles(directory);</span>
+<span class="fc" id="L57">        File[] csvFiles = getCSVFiles(directory);</span>
 
-<span class="pc bpc" id="L55" title="1 of 2 branches missed.">        if (csvFiles == null) {</span>
-<span class="nc" id="L56">            System.err.println(&quot;Error: Unable to retrieve CSV files.&quot;);</span>
-<span class="nc" id="L57">            return 1;</span>
+<span class="pc bpc" id="L59" title="1 of 2 branches missed.">        if (csvFiles == null) {</span>
+<span class="nc" id="L60">            logger.error(&quot;Error: Unable to retrieve CSV files.&quot;);</span>
+<span class="nc" id="L61">            return 1;</span>
         }
 
-<span class="pc bpc" id="L60" title="1 of 2 branches missed.">        for (File file : csvFiles) {</span>
-<span class="nc" id="L61">            System.out.println(file.getName());</span>
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">        for (File file : csvFiles) {</span>
+<span class="nc" id="L65">            System.out.println(file.getName());</span>
         }
 
-<span class="fc" id="L64">        return 0;</span>
+<span class="fc" id="L68">        return 0;</span>
     }
 
     /**
@@ -74,11 +78,11 @@ import java.util.List;
      *         directory was provided
      */
     public static String getDirectory(String[] args) {
-<span class="fc bfc" id="L77" title="All 2 branches covered.">        if (args.length == 0) {</span>
-<span class="fc" id="L78">            return null;</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">        if (args.length == 0) {</span>
+<span class="fc" id="L82">            return null;</span>
         }
 
-<span class="fc" id="L81">        return args[0];</span>
+<span class="fc" id="L85">        return args[0];</span>
     }
 
     /**
@@ -90,11 +94,11 @@ import java.util.List;
      *         or null if the directory is invalid or unreadable
      */
     public static File[] getDirectoryContents(File directory) {
-<span class="fc bfc" id="L93" title="All 4 branches covered.">        if (directory == null || !directory.isDirectory()) {</span>
-<span class="fc" id="L94">            return null;</span>
+<span class="fc bfc" id="L97" title="All 4 branches covered.">        if (directory == null || !directory.isDirectory()) {</span>
+<span class="fc" id="L98">            return null;</span>
         }
 
-<span class="fc" id="L97">        return directory.listFiles();</span>
+<span class="fc" id="L101">        return directory.listFiles();</span>
     }
 
     /**
@@ -105,26 +109,26 @@ import java.util.List;
      *         if the directory is invalid or unreadable
      */
     public static File[] getCSVFiles(File directory) {
-<span class="fc" id="L108">        File[] contents = getDirectoryContents(directory);</span>
+<span class="fc" id="L112">        File[] contents = getDirectoryContents(directory);</span>
 
-<span class="fc bfc" id="L110" title="All 2 branches covered.">        if (contents == null) {</span>
-<span class="fc" id="L111">            return null;</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">        if (contents == null) {</span>
+<span class="fc" id="L115">            return null;</span>
         }
 
-<span class="fc" id="L114">        File[] csvFiles = new File[contents.length];</span>
-<span class="fc" id="L115">        int count = 0;</span>
+<span class="fc" id="L118">        File[] csvFiles = new File[contents.length];</span>
+<span class="fc" id="L119">        int count = 0;</span>
 
-<span class="fc bfc" id="L117" title="All 2 branches covered.">        for (File file : contents) {</span>
-<span class="fc bfc" id="L118" title="All 4 branches covered.">            if (file.isFile() &amp;&amp; file.getName().endsWith(&quot;.csv&quot;)) {</span>
-<span class="fc" id="L119">                csvFiles[count] = file;</span>
-<span class="fc" id="L120">                count++;</span>
+<span class="fc bfc" id="L121" title="All 2 branches covered.">        for (File file : contents) {</span>
+<span class="fc bfc" id="L122" title="All 4 branches covered.">            if (file.isFile() &amp;&amp; file.getName().endsWith(&quot;.csv&quot;)) {</span>
+<span class="fc" id="L123">                csvFiles[count] = file;</span>
+<span class="fc" id="L124">                count++;</span>
             }
         }
 
-<span class="fc" id="L124">        File[] result = Arrays.copyOf(csvFiles, count);</span>
-<span class="fc" id="L125">        Arrays.sort(result);</span>
+<span class="fc" id="L128">        File[] result = Arrays.copyOf(csvFiles, count);</span>
+<span class="fc" id="L129">        Arrays.sort(result);</span>
 
-<span class="fc" id="L127">        return result;</span>
+<span class="fc" id="L131">        return result;</span>
     }
 
     /**
@@ -135,13 +139,13 @@ import java.util.List;
      * @return the cross-list group or CRN
      */
     public static String getGroupKey(Section section) {
-<span class="fc" id="L138">        String group = section.getCrossListGroup();</span>
+<span class="fc" id="L142">        String group = section.getCrossListGroup();</span>
 
-<span class="pc bpc" id="L140" title="1 of 4 branches missed.">        if (group == null || group.isBlank()) {</span>
-<span class="fc" id="L141">            return section.getCRN();</span>
+<span class="pc bpc" id="L144" title="1 of 4 branches missed.">        if (group == null || group.isBlank()) {</span>
+<span class="fc" id="L145">            return section.getCRN();</span>
         }
 
-<span class="fc" id="L144">        return group;</span>
+<span class="fc" id="L148">        return group;</span>
     }
 
     /**
@@ -153,21 +157,21 @@ import java.util.List;
      *         no matching file is found
      */
     public static File getSnapshotFile(File directory, String date) {
-<span class="fc" id="L156">        File[] csvFiles = getCSVFiles(directory);</span>
+<span class="fc" id="L160">        File[] csvFiles = getCSVFiles(directory);</span>
 
-<span class="fc bfc" id="L158" title="All 4 branches covered.">        if (csvFiles == null || date == null) {</span>
-<span class="fc" id="L159">            return null;</span>
+<span class="fc bfc" id="L162" title="All 4 branches covered.">        if (csvFiles == null || date == null) {</span>
+<span class="fc" id="L163">            return null;</span>
         }
 
-<span class="fc" id="L162">        String fileName = date + &quot;.csv&quot;;</span>
+<span class="fc" id="L166">        String fileName = date + &quot;.csv&quot;;</span>
 
-<span class="fc bfc" id="L164" title="All 2 branches covered.">        for (File file : csvFiles) {</span>
-<span class="fc bfc" id="L165" title="All 2 branches covered.">            if (file.getName().equals(fileName)) {</span>
-<span class="fc" id="L166">                return file;</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">        for (File file : csvFiles) {</span>
+<span class="fc bfc" id="L169" title="All 2 branches covered.">            if (file.getName().equals(fileName)) {</span>
+<span class="fc" id="L170">                return file;</span>
             }
         }
 
-<span class="fc" id="L170">        return null;</span>
+<span class="fc" id="L174">        return null;</span>
     }
 
     /**
@@ -177,16 +181,16 @@ import java.util.List;
      * @return a Section object containing enrollment data
      */
     public static Section parseSection(String[] fields) {
-<span class="fc bfc" id="L180" title="All 4 branches covered.">        if (fields == null || fields.length &lt;= CROSS_LIST_GROUP) {</span>
-<span class="fc" id="L181">            throw new IllegalArgumentException(&quot;Expected at least &quot; + (CROSS_LIST_GROUP + 1) + &quot; fields.&quot;);</span>
+<span class="fc bfc" id="L184" title="All 4 branches covered.">        if (fields == null || fields.length &lt;= CROSS_LIST_GROUP) {</span>
+<span class="fc" id="L185">            throw new IllegalArgumentException(&quot;Expected at least &quot; + (CROSS_LIST_GROUP + 1) + &quot; fields.&quot;);</span>
         }
 
-<span class="fc" id="L184">        String crossListGroup = fields[CROSS_LIST_GROUP];</span>
-<span class="fc" id="L185">        int numEnrolled = Integer.parseInt(fields[NUM_ENROLLED].trim());</span>
-<span class="fc" id="L186">        int crossListCapacity = Integer.parseInt(fields[CROSS_LIST_CAPACITY].trim());</span>
-<span class="fc" id="L187">        String crn = fields[CRN];</span>
+<span class="fc" id="L188">        String crossListGroup = fields[CROSS_LIST_GROUP];</span>
+<span class="fc" id="L189">        int numEnrolled = Integer.parseInt(fields[NUM_ENROLLED].trim());</span>
+<span class="fc" id="L190">        int crossListCapacity = Integer.parseInt(fields[CROSS_LIST_CAPACITY].trim());</span>
+<span class="fc" id="L191">        String crn = fields[CRN];</span>
 
-<span class="fc" id="L189">        return new Section(crossListGroup, numEnrolled, crossListCapacity, crn);</span>
+<span class="fc" id="L193">        return new Section(crossListGroup, numEnrolled, crossListCapacity, crn);</span>
     }
 
     /**
@@ -199,13 +203,13 @@ import java.util.List;
     public static Map&lt;String, List&lt;Section&gt;&gt; groupSectionsByCrossList(
             List&lt;Section&gt; sections) {
 
-<span class="fc" id="L202">        Map&lt;String, List&lt;Section&gt;&gt; groups = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L206">        Map&lt;String, List&lt;Section&gt;&gt; groups = new LinkedHashMap&lt;&gt;();</span>
 
-<span class="fc bfc" id="L204" title="All 2 branches covered.">        for (Section section : sections) {</span>
-<span class="fc" id="L205">            groups.computeIfAbsent(getGroupKey(section), key -&gt; new ArrayList&lt;&gt;()).add(section);</span>
-<span class="fc" id="L206">        }</span>
+<span class="fc bfc" id="L208" title="All 2 branches covered.">        for (Section section : sections) {</span>
+<span class="fc" id="L209">            groups.computeIfAbsent(getGroupKey(section), key -&gt; new ArrayList&lt;&gt;()).add(section);</span>
+<span class="fc" id="L210">        }</span>
 
-<span class="fc" id="L208">        return groups;</span>
+<span class="fc" id="L212">        return groups;</span>
     }
 
     /**
@@ -217,14 +221,14 @@ import java.util.List;
      * @throws IOException if the file cannot be read
      */
     public static List&lt;Section&gt; readSnapshot(File file) throws IOException {
-<span class="fc" id="L220">        List&lt;Section&gt; sections = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L221">        List&lt;String[]&gt; rows = readSnapshotRows(file);</span>
+<span class="fc" id="L224">        List&lt;Section&gt; sections = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L225">        List&lt;String[]&gt; rows = readSnapshotRows(file);</span>
 
-<span class="fc bfc" id="L223" title="All 2 branches covered.">        for (String[] fields : rows) {</span>
-<span class="fc" id="L224">            sections.add(parseSection(fields));</span>
-<span class="fc" id="L225">        }</span>
+<span class="fc bfc" id="L227" title="All 2 branches covered.">        for (String[] fields : rows) {</span>
+<span class="fc" id="L228">            sections.add(parseSection(fields));</span>
+<span class="fc" id="L229">        }</span>
 
-<span class="fc" id="L227">        return sections;</span>
+<span class="fc" id="L231">        return sections;</span>
     }
 
     /**
@@ -236,29 +240,31 @@ import java.util.List;
      * @throws IOException if an error occurs when reading the file
      */
     public static List&lt;String[]&gt; readSnapshotRows(File file) throws IOException {
-<span class="fc" id="L239">        List&lt;String[]&gt; rows = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L240">        List&lt;String&gt; lines = Files.readAllLines(file.toPath());</span>
+<span class="fc" id="L243">        List&lt;String[]&gt; rows = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L244">        List&lt;String&gt; lines = Files.readAllLines(file.toPath());</span>
 
-<span class="fc bfc" id="L242" title="All 2 branches covered.">        for (int i = 1; i &lt; lines.size(); i++) {</span>
-<span class="fc" id="L243">            String line = lines.get(i);</span>
+<span class="fc bfc" id="L246" title="All 2 branches covered.">        for (int i = 1; i &lt; lines.size(); i++) {</span>
+<span class="fc" id="L247">            String line = lines.get(i);</span>
 
-<span class="pc bpc" id="L245" title="1 of 2 branches missed.">            if (line.isBlank()) {</span>
-<span class="nc" id="L246">                continue;</span>
+<span class="pc bpc" id="L249" title="1 of 2 branches missed.">            if (line.isBlank()) {</span>
+<span class="nc" id="L250">                continue;</span>
             }
 
             // Split on commas that are outside of double quotes
-<span class="fc" id="L250">            String[] fields = line.split(&quot;,(?=(?:[^\&quot;]*\&quot;[^\&quot;]*\&quot;)*[^\&quot;]*$)&quot;, -1);</span>
+<span class="fc" id="L254">            String[] fields = line.split(&quot;,(?=(?:[^\&quot;]*\&quot;[^\&quot;]*\&quot;)*[^\&quot;]*$)&quot;, -1);</span>
 
-<span class="fc bfc" id="L252" title="All 2 branches covered.">            for (int j = 0; j &lt; fields.length; j++) {</span>
-<span class="fc" id="L253">                fields[j] = fields[j].replaceAll(&quot;^\&quot;|\&quot;$&quot;, &quot;&quot;);</span>
+<span class="fc bfc" id="L256" title="All 2 branches covered.">            for (int j = 0; j &lt; fields.length; j++) {</span>
+<span class="fc" id="L257">                fields[j] = fields[j].replaceAll(&quot;^\&quot;|\&quot;$&quot;, &quot;&quot;);</span>
             }
-<span class="fc bfc" id="L255" title="All 2 branches covered.">            if (isExcludedSection(fields)){</span>
-<span class="fc" id="L256">                continue;</span>
+<span class="fc bfc" id="L259" title="All 2 branches covered.">            if (isExcludedSection(fields)){</span>
+<span class="fc" id="L260">                logger.trace(&quot;Excluding section: {}&quot;, getCourseTitle(fields));</span>
+<span class="fc" id="L261">                continue;</span>
             }
-<span class="fc" id="L258">            rows.add(fields);</span>
+<span class="fc" id="L263">            rows.add(fields);</span>
         }
+<span class="fc" id="L265">        logger.debug(&quot;Read {} rows from snapshot file: {}&quot;, rows.size(), file.getName());</span>
 
-<span class="fc" id="L261">        return rows;</span>
+<span class="fc" id="L267">        return rows;</span>
     }
 
     /**
@@ -269,11 +275,11 @@ import java.util.List;
      * @throws IllegalArgumentException if the fields array is null or has elements less than or equal to COURSE_NUMBER
      */
     public static String getCourseIdentifier(String[] fields) {
-<span class="pc bpc" id="L272" title="2 of 4 branches missed.">        if (fields == null || fields.length &lt;= COURSE_NUMBER) {</span>
-<span class="nc" id="L273">            throw new IllegalArgumentException(&quot;Expected at least &quot; + (COURSE_NUMBER + 1) + &quot; fields.&quot;);</span>
+<span class="pc bpc" id="L278" title="2 of 4 branches missed.">        if (fields == null || fields.length &lt;= COURSE_NUMBER) {</span>
+<span class="nc" id="L279">            throw new IllegalArgumentException(&quot;Expected at least &quot; + (COURSE_NUMBER + 1) + &quot; fields.&quot;);</span>
         }
 
-<span class="fc" id="L276">        return fields[COURSE_NAME] + fields[COURSE_NUMBER];</span>
+<span class="fc" id="L282">        return fields[COURSE_NAME] + fields[COURSE_NUMBER];</span>
     }
 
     /**
@@ -284,11 +290,11 @@ import java.util.List;
      * @throws IllegalArgumentException if the fields array is null or has elements less than or equal to COURSE_TITLE
      */
     public static String getCourseTitle(String[] fields) {
-<span class="pc bpc" id="L287" title="2 of 4 branches missed.">        if (fields == null || fields.length &lt;= COURSE_TITLE) {</span>
-<span class="nc" id="L288">            throw new IllegalArgumentException(&quot;Expected at least &quot; + (COURSE_TITLE + 1) + &quot; fields.&quot;);</span>
+<span class="pc bpc" id="L293" title="2 of 4 branches missed.">        if (fields == null || fields.length &lt;= COURSE_TITLE) {</span>
+<span class="nc" id="L294">            throw new IllegalArgumentException(&quot;Expected at least &quot; + (COURSE_TITLE + 1) + &quot; fields.&quot;);</span>
         }
 
-<span class="fc" id="L291">        return fields[COURSE_TITLE];</span>
+<span class="fc" id="L297">        return fields[COURSE_TITLE];</span>
     }
 
     /**
@@ -296,11 +302,11 @@ import java.util.List;
      * and extracts the course title without lab or recitation information.
      */
     public static boolean isExcludedSection(String[] fields) {
-<span class="fc" id="L299">        String title = getCourseTitle(fields).toUpperCase();</span>
-<span class="fc bfc" id="L300" title="All 4 branches covered.">        if (title.contains(&quot; LAB&quot;) || title.contains(&quot; REC&quot;)) {</span>
-<span class="fc" id="L301">            return true;</span>
+<span class="fc" id="L305">        String title = getCourseTitle(fields).toUpperCase();</span>
+<span class="fc bfc" id="L306" title="All 4 branches covered.">        if (title.contains(&quot; LAB&quot;) || title.contains(&quot; REC&quot;)) {</span>
+<span class="fc" id="L307">            return true;</span>
         }
-<span class="fc" id="L303">        return false;</span>
+<span class="fc" id="L309">        return false;</span>
     }
 
     /**
@@ -311,11 +317,11 @@ import java.util.List;
      * @throws IllegalArgumentException if the record is invalid
      */
     public static int getOverallCapacity(String[] fields) {
-<span class="pc bpc" id="L314" title="2 of 4 branches missed.">        if (fields == null || fields.length &lt;= OVERALL_CAPACITY) {</span>
-<span class="nc" id="L315">            throw new IllegalArgumentException(&quot;Expected at least &quot; + (OVERALL_CAPACITY + 1) + &quot; fields.&quot;);</span>
+<span class="pc bpc" id="L320" title="2 of 4 branches missed.">        if (fields == null || fields.length &lt;= OVERALL_CAPACITY) {</span>
+<span class="nc" id="L321">            throw new IllegalArgumentException(&quot;Expected at least &quot; + (OVERALL_CAPACITY + 1) + &quot; fields.&quot;);</span>
         }
 
-<span class="fc" id="L318">        return Integer.parseInt(fields[OVERALL_CAPACITY].trim());</span>
+<span class="fc" id="L324">        return Integer.parseInt(fields[OVERALL_CAPACITY].trim());</span>
     }
 
     /**
@@ -327,7 +333,7 @@ import java.util.List;
      */
     public static Offering createOffering(List&lt;Section&gt; sections, int overallCapacity) {
 
-<span class="fc" id="L330">        return new Offering(sections, overallCapacity);</span>
+<span class="fc" id="L336">        return new Offering(sections, overallCapacity);</span>
     }
 
     /**
@@ -339,7 +345,7 @@ import java.util.List;
      */
     private static boolean hasOverallCapacity(String[] fields) {
 
-<span class="pc bpc" id="L342" title="1 of 4 branches missed.">        return fields.length &gt; OVERALL_CAPACITY &amp;&amp; !fields[OVERALL_CAPACITY].isBlank();</span>
+<span class="pc bpc" id="L348" title="1 of 4 branches missed.">        return fields.length &gt; OVERALL_CAPACITY &amp;&amp; !fields[OVERALL_CAPACITY].isBlank();</span>
     }
 
     /**
@@ -349,35 +355,35 @@ import java.util.List;
      * @return a list of Offering objects
      */
     public static List&lt;Offering&gt; createOfferingsFromRows(List&lt;String[]&gt; rows) {
-<span class="fc" id="L352">        Map&lt;String, List&lt;Section&gt;&gt; groups = new LinkedHashMap&lt;&gt;();</span>
-<span class="fc" id="L353">        Map&lt;String, Integer&gt; capacities = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L358">        Map&lt;String, List&lt;Section&gt;&gt; groups = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L359">        Map&lt;String, Integer&gt; capacities = new LinkedHashMap&lt;&gt;();</span>
  
-<span class="fc bfc" id="L355" title="All 2 branches covered.">        for (String[] fields : rows) {</span>
-<span class="fc" id="L356">            Section section = parseSection(fields);</span>
-<span class="fc" id="L357">            String group = getGroupKey(section);</span>
+<span class="fc bfc" id="L361" title="All 2 branches covered.">        for (String[] fields : rows) {</span>
+<span class="fc" id="L362">            Section section = parseSection(fields);</span>
+<span class="fc" id="L363">            String group = getGroupKey(section);</span>
  
-<span class="fc" id="L359">            List&lt;Section&gt; members = groups.get(group);</span>
+<span class="fc" id="L365">            List&lt;Section&gt; members = groups.get(group);</span>
  
-<span class="fc bfc" id="L361" title="All 2 branches covered.">           if (members == null) {</span>
-<span class="fc" id="L362">                members = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L363">                groups.put(group, members);</span>
-<span class="fc" id="L364">                capacities.put(group, section.getCrossListCapacity());</span>
+<span class="fc bfc" id="L367" title="All 2 branches covered.">           if (members == null) {</span>
+<span class="fc" id="L368">                members = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L369">                groups.put(group, members);</span>
+<span class="fc" id="L370">                capacities.put(group, section.getCrossListCapacity());</span>
             }
 
-<span class="fc bfc" id="L367" title="All 2 branches covered.">            if (hasOverallCapacity(fields)) {</span>
-<span class="fc" id="L368">                capacities.put(group, getOverallCapacity(fields));</span>
+<span class="fc bfc" id="L373" title="All 2 branches covered.">            if (hasOverallCapacity(fields)) {</span>
+<span class="fc" id="L374">                capacities.put(group, getOverallCapacity(fields));</span>
             }
 
-<span class="fc" id="L371">            members.add(section);</span>
-<span class="fc" id="L372">        }</span>
-
-<span class="fc" id="L374">        List&lt;Offering&gt; offerings = new ArrayList&lt;&gt;();</span>
-
-<span class="fc bfc" id="L376" title="All 2 branches covered.">        for (String group : groups.keySet()) {</span>
-<span class="fc" id="L377">            offerings.add(createOffering(groups.get(group), capacities.get(group)));</span>
+<span class="fc" id="L377">            members.add(section);</span>
 <span class="fc" id="L378">        }</span>
 
-<span class="fc" id="L380">        return offerings;</span>
+<span class="fc" id="L380">        List&lt;Offering&gt; offerings = new ArrayList&lt;&gt;();</span>
+
+<span class="fc bfc" id="L382" title="All 2 branches covered.">        for (String group : groups.keySet()) {</span>
+<span class="fc" id="L383">            offerings.add(createOffering(groups.get(group), capacities.get(group)));</span>
+<span class="fc" id="L384">        }</span>
+
+<span class="fc" id="L386">        return offerings;</span>
     }
 
     /**
@@ -389,7 +395,7 @@ import java.util.List;
      */
     public static Course createCourse(String courseName, List&lt;Offering&gt; offerings) {
 
-<span class="fc" id="L392">        return new Course(courseName, offerings);</span>
+<span class="fc" id="L398">        return new Course(courseName, offerings);</span>
     }
 
     /**
@@ -399,21 +405,21 @@ import java.util.List;
      * @return a list of Course objects
      */
     public static List&lt;Course&gt; createCoursesFromRows(List&lt;String[]&gt; rows) {
-<span class="fc" id="L402">        Map&lt;String, List&lt;String[]&gt;&gt; courseRows = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L408">        Map&lt;String, List&lt;String[]&gt;&gt; courseRows = new LinkedHashMap&lt;&gt;();</span>
 
-<span class="fc bfc" id="L404" title="All 2 branches covered.">        for (String[] fields : rows) {</span>
-<span class="fc" id="L405">            String courseName = getCourseIdentifier(fields);</span>
-<span class="fc" id="L406">            courseRows.computeIfAbsent(courseName, key -&gt; new ArrayList&lt;&gt;()).add(fields);</span>
-<span class="fc" id="L407">        }</span>
+<span class="fc bfc" id="L410" title="All 2 branches covered.">        for (String[] fields : rows) {</span>
+<span class="fc" id="L411">            String courseName = getCourseIdentifier(fields);</span>
+<span class="fc" id="L412">            courseRows.computeIfAbsent(courseName, key -&gt; new ArrayList&lt;&gt;()).add(fields);</span>
+<span class="fc" id="L413">        }</span>
 
-<span class="fc" id="L409">        List&lt;Course&gt; courses = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L415">        List&lt;Course&gt; courses = new ArrayList&lt;&gt;();</span>
 
-<span class="fc bfc" id="L411" title="All 2 branches covered.">        for (String courseName : courseRows.keySet()) {</span>
-<span class="fc" id="L412">            List&lt;Offering&gt; offerings =createOfferingsFromRows(courseRows.get(courseName));</span>
-<span class="fc" id="L413">            courses.add(createCourse(courseName, offerings));</span>
-<span class="fc" id="L414">        }</span>
+<span class="fc bfc" id="L417" title="All 2 branches covered.">        for (String courseName : courseRows.keySet()) {</span>
+<span class="fc" id="L418">            List&lt;Offering&gt; offerings =createOfferingsFromRows(courseRows.get(courseName));</span>
+<span class="fc" id="L419">            courses.add(createCourse(courseName, offerings));</span>
+<span class="fc" id="L420">        }</span>
 
-<span class="fc" id="L416">        return courses;</span>
+<span class="fc" id="L422">        return courses;</span>
     }
 
     /**
@@ -425,7 +431,7 @@ import java.util.List;
      */
     public static SemesterSnapshot createSemesterSnapshot(String date, List&lt;Course&gt; courses) {
 
-<span class="fc" id="L428">        return new SemesterSnapshot(date, courses);</span>
+<span class="fc" id="L434">        return new SemesterSnapshot(date, courses);</span>
     }
 
     /**
@@ -436,9 +442,9 @@ import java.util.List;
      * @return the constructed SemesterSnapshot object
      */
     public static SemesterSnapshot createSemesterSnapshotFromRows(String date, List&lt;String[]&gt; rows) {
-<span class="fc" id="L439">        List&lt;Course&gt; courses = createCoursesFromRows(rows);</span>
+<span class="fc" id="L445">        List&lt;Course&gt; courses = createCoursesFromRows(rows);</span>
 
-<span class="fc" id="L441">        return createSemesterSnapshot(date, courses);</span>
+<span class="fc" id="L447">        return createSemesterSnapshot(date, courses);</span>
     }
 
     /**
@@ -450,9 +456,13 @@ import java.util.List;
      * @throws IOException if the file cannot be read
      */
     public static SemesterSnapshot readSemesterSnapshot(File file, String date) throws IOException {
-<span class="fc" id="L453">        List&lt;String[]&gt; rows = readSnapshotRows(file);</span>
+<span class="fc" id="L459">        logger.debug(&quot;Reading semester snapshot: {}&quot;, file.getName());</span>
+<span class="fc" id="L460">        List&lt;String[]&gt; rows = readSnapshotRows(file);</span>
+       
+<span class="fc" id="L462">        SemesterSnapshot snapshot = createSemesterSnapshotFromRows(date, rows);</span>
+<span class="fc" id="L463">        logger.debug(&quot;Created snapshot for {} containing {} courses.&quot;, date, snapshot.getSnapshotSize());</span>
 
-<span class="fc" id="L455">        return createSemesterSnapshotFromRows(date, rows);</span>
+<span class="fc" id="L465">        return snapshot;</span>
     }
 
 }

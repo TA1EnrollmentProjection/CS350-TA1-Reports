@@ -2,12 +2,15 @@
 
 import java.io.File;
 import java.io.IOException;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Main entry point for the Enrollment Projection application.
  */
-<span class="nc" id="L9">public class Main {</span>
-    
+<span class="nc" id="L11">public class Main {</span>
+    //Logger Declaration
+<span class="nc" id="L13">    private static final Logger logger = LogManager.getLogger(Main.class);</span>
     /**
      * Starts the Enrollment Projection application by invoking the run method.
      *
@@ -15,39 +18,46 @@ import java.io.IOException;
      *             the directory path
      */
     public static void main(String[] args) throws IOException {
-<span class="nc bnc" id="L18" title="All 4 branches missed.">        if (args.length &lt; 1 || args.length &gt; 3) {</span>
-<span class="nc" id="L19">            System.err.println(&quot;Error: Usage format: /path/to/historic path/to/current date(optional)&quot;);</span>
-<span class="nc" id="L20">            System.exit(1);</span>
+<span class="nc" id="L21">        logger.info(&quot;Starting Enrollment Projection application.&quot;);</span>
+<span class="nc bnc" id="L22" title="All 4 branches missed.">        if (args.length &lt; 1 || args.length &gt; 3) {</span>
+<span class="nc" id="L23">            logger.error(&quot;Error: Usage format: /path/to/historic path/to/current date(optional)&quot;);</span>
+<span class="nc" id="L24">            System.exit(1);</span>
         }
 
-<span class="nc" id="L23">        File historicPath = new File(args[0]);</span>
-<span class="nc bnc" id="L24" title="All 2 branches missed.">        if (!historicPath.isDirectory()) {</span>
-<span class="nc" id="L25">            System.err.println(&quot;Historic enrollment data is not in a valid path. Exiting program.&quot;);</span>
-<span class="nc" id="L26">            System.exit(2);</span>
+<span class="nc" id="L27">        File historicPath = new File(args[0]);</span>
+<span class="nc bnc" id="L28" title="All 2 branches missed.">        if (!historicPath.isDirectory()) {</span>
+<span class="nc" id="L29">            logger.error(&quot;Historic enrollment data is not in a valid path. Exiting program.&quot;);</span>
+<span class="nc" id="L30">            System.exit(2);</span>
         }
 
-<span class="nc" id="L29">        File[] historicDirectory = historicPath.listFiles((dir, name) -&gt; { return dir.isDirectory(); });</span>
-<span class="nc" id="L30">        String[] historicNames= new String[historicDirectory.length];</span>
+<span class="nc" id="L33">        File[] historicDirectory = historicPath.listFiles((dir, name) -&gt; { return dir.isDirectory(); });</span>
+<span class="nc" id="L34">        String[] historicNames= new String[historicDirectory.length];</span>
 
-<span class="nc bnc" id="L32" title="All 2 branches missed.">        for (int dir = 0; dir &lt; historicDirectory.length; dir++) {</span>
-<span class="nc" id="L33">            historicNames[dir] = historicDirectory[dir].getPath();</span>
+<span class="nc bnc" id="L36" title="All 2 branches missed.">        for (int dir = 0; dir &lt; historicDirectory.length; dir++) {</span>
+<span class="nc" id="L37">            historicNames[dir] = historicDirectory[dir].getPath();</span>
         }
 
         // Build current and historic enrollment data
-<span class="nc" id="L37">        HistoricEnrollment historicData = new HistoricEnrollment(historicNames);</span>
-<span class="nc" id="L38">        SemesterEnrollment currentData = new SemesterEnrollment(args[1]);</span>
+<span class="nc" id="L41">        logger.info(&quot;Building historic enrollment data.&quot;);</span>
+<span class="nc" id="L42">        HistoricEnrollment historicData = new HistoricEnrollment(historicNames);</span>
+<span class="nc" id="L43">        SemesterEnrollment currentData = new SemesterEnrollment(args[1]);</span>
 
         // Get the date of the last reported snapshot of the current semester
-<span class="nc" id="L41">        SemesterSnapshot lastSnapshotOfCurrent = currentData.getSemesterSnapshot(currentData.getSnapshots().size() - 1);</span>
-<span class="nc" id="L42">        String lastDateOfCurrent = lastSnapshotOfCurrent.getDate();</span>
+<span class="nc" id="L46">        SemesterSnapshot lastSnapshotOfCurrent = currentData.getSemesterSnapshot(currentData.getSnapshots().size() - 1);</span>
+<span class="nc" id="L47">        String lastDateOfCurrent = lastSnapshotOfCurrent.getDate();</span>
+<span class="nc" id="L48">        logger.info(&quot;Retrieved last snapshot date of current semester: {}&quot;, lastDateOfCurrent);</span>
 
         // Build the projection data using current and historic data
-<span class="nc" id="L45">        Projection enrollmentProjections = new Projection(currentData, historicData, lastDateOfCurrent);</span>
+<span class="nc" id="L51">        logger.info(&quot;Calculating enrollment projections.&quot;);</span>
+<span class="nc" id="L52">        Projection enrollmentProjections = new Projection(currentData, historicData, lastDateOfCurrent);</span>
 
         // Build and print a summary report with current enrollment and projections
-<span class="nc" id="L48">        double percentOfSemester = (currentData.getDateIndex(lastDateOfCurrent) / historicData.getAverageSemesterLength()) * 100.0;</span>
-<span class="nc" id="L49">        String summaryReport = EnrollmentSummary.summaryReport(lastSnapshotOfCurrent, percentOfSemester, enrollmentProjections.getProjections());</span>
-<span class="nc" id="L50">        System.out.println(summaryReport);</span>
+<span class="nc" id="L55">        double percentOfSemester = (currentData.getDateIndex(lastDateOfCurrent) / historicData.getAverageSemesterLength()) * 100.0;</span>
+<span class="nc" id="L56">        String summaryReport = EnrollmentSummary.summaryReport(lastSnapshotOfCurrent, percentOfSemester, enrollmentProjections.getProjections());</span>
+<span class="nc" id="L57">        logger.info(&quot;Enrollment Projection application completed successfully.&quot;);</span>
+        
+<span class="nc" id="L59">        System.out.println(summaryReport);</span>
+
 
 
 
@@ -61,6 +71,6 @@ import java.io.IOException;
         System.out.println(EnrollmentSummary.summaryReport(testSnap, 10));
         System.exit(SnapshotReader.run(args));
         */
-<span class="nc" id="L64">    }</span>
+<span class="nc" id="L74">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
