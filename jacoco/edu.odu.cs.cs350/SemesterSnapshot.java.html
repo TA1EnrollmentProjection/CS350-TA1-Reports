@@ -58,16 +58,26 @@ public class SemesterSnapshot {
 <span class="fc" id="L58">        return copyList;</span>
     }
 
+    /**
+     * Get a list of course names contained within this SemesterSnapshot.
+     * 
+     * @return list of course names
+     */
     public List&lt;String&gt; getCourseNameList() {
-<span class="nc" id="L62">        List&lt;String&gt; courseNames = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L63" title="All 2 branches missed.">        for (Course course : courseList) {</span>
-<span class="nc" id="L64">            courseNames.add(course.getCourseName());</span>
-<span class="nc" id="L65">        }</span>
-<span class="nc" id="L66">        return courseNames;</span>
+<span class="nc" id="L67">        List&lt;String&gt; courseNames = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        for (Course course : courseList) {</span>
+<span class="nc" id="L69">            courseNames.add(course.getCourseName());</span>
+<span class="nc" id="L70">        }</span>
+<span class="nc" id="L71">        return courseNames;</span>
     }
 
+    /**
+     * Get the number of courses in this SemesterSnapshot.
+     * 
+     * @return number of courses
+     */
     public int getSnapshotSize() {
-<span class="fc" id="L70">        return courseList.size();</span>
+<span class="fc" id="L80">        return courseList.size();</span>
     }
 
     /**
@@ -77,7 +87,7 @@ public class SemesterSnapshot {
      * @return the specified course
      */
     public Course getCourse(int index) {
-<span class="fc" id="L80">        return courseList.get(index).clone();</span>
+<span class="fc" id="L90">        return courseList.get(index).clone();</span>
     }
 
     /**
@@ -87,13 +97,13 @@ public class SemesterSnapshot {
      * @return the index in the list of the course
      */
     public int findCourse(String courseName) {
-<span class="fc" id="L90">        int index = -1;</span>
-<span class="fc bfc" id="L91" title="All 2 branches covered.">        for (Course course : courseList) {</span>
-<span class="fc bfc" id="L92" title="All 2 branches covered.">            if (course.getCourseName().equals(courseName)) {</span>
-<span class="fc" id="L93">                index = courseList.indexOf(course);</span>
+<span class="fc" id="L100">        int index = -1;</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">        for (Course course : courseList) {</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">            if (course.getCourseName().equals(courseName)) {</span>
+<span class="fc" id="L103">                index = courseList.indexOf(course);</span>
             }
-<span class="fc" id="L95">        }</span>
-<span class="fc" id="L96">        return index;</span>
+<span class="fc" id="L105">        }</span>
+<span class="fc" id="L106">        return index;</span>
     }
 
     /**
@@ -104,14 +114,14 @@ public class SemesterSnapshot {
      */
     @Override 
     public boolean equals(Object obj) {
-<span class="pc bpc" id="L107" title="1 of 2 branches missed.">        if (this == obj) {</span>
-<span class="nc" id="L108">            return true;</span>
+<span class="pc bpc" id="L117" title="1 of 2 branches missed.">        if (this == obj) {</span>
+<span class="nc" id="L118">            return true;</span>
         }
-<span class="pc bpc" id="L110" title="2 of 4 branches missed.">        if (obj == null || getClass() != obj.getClass()) {</span>
-<span class="nc" id="L111">            return false;</span>
+<span class="pc bpc" id="L120" title="2 of 4 branches missed.">        if (obj == null || getClass() != obj.getClass()) {</span>
+<span class="nc" id="L121">            return false;</span>
         }
-<span class="fc" id="L113">        SemesterSnapshot semSnap = (SemesterSnapshot) obj;</span>
-<span class="pc bpc" id="L114" title="2 of 4 branches missed.">        return date.equals(semSnap.date) &amp;&amp; (courseList.equals(semSnap.courseList));</span>
+<span class="fc" id="L123">        SemesterSnapshot semSnap = (SemesterSnapshot) obj;</span>
+<span class="pc bpc" id="L124" title="2 of 4 branches missed.">        return date.equals(semSnap.date) &amp;&amp; (courseList.equals(semSnap.courseList));</span>
     }
 
     /**
@@ -121,12 +131,12 @@ public class SemesterSnapshot {
      */
     @Override
     public int hashCode() {
-<span class="fc" id="L124">        int hash = 0;</span>
-<span class="fc" id="L125">        hash += (37 * date.hashCode());</span>
-<span class="pc bpc" id="L126" title="1 of 2 branches missed.">        for (Course course : courseList) {</span>
-<span class="nc" id="L127">            hash += (373 * course.hashCode());</span>
-<span class="nc" id="L128">        }</span>
-<span class="fc" id="L129">        return hash;</span>
+<span class="fc" id="L134">        int hash = 0;</span>
+<span class="fc" id="L135">        hash += (37 * date.hashCode());</span>
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">        for (Course course : courseList) {</span>
+<span class="nc" id="L137">            hash += (373 * course.hashCode());</span>
+<span class="nc" id="L138">        }</span>
+<span class="fc" id="L139">        return hash;</span>
     }
 
     /**
@@ -137,13 +147,13 @@ public class SemesterSnapshot {
      */
     @Override
     public String toString() {
-<span class="fc" id="L140">        StringBuilder semSnapSB = new StringBuilder();</span>
-<span class="fc" id="L141">        semSnapSB.append(String.format(&quot;Semester Snapshot%n&quot;));</span>
-<span class="fc" id="L142">        semSnapSB.append(String.format(&quot;Date: %s%nCourses:%n&quot;, this.date));</span>
-<span class="fc bfc" id="L143" title="All 2 branches covered.">        for (Course course : courseList) {</span>
-<span class="fc" id="L144">            semSnapSB.append(String.format(&quot;%s%n&quot;, course.getCourseName()));</span>
-<span class="fc" id="L145">        }</span>
-<span class="fc" id="L146">        return semSnapSB.toString();</span>
+<span class="fc" id="L150">        StringBuilder semSnapSB = new StringBuilder();</span>
+<span class="fc" id="L151">        semSnapSB.append(String.format(&quot;Semester Snapshot%n&quot;));</span>
+<span class="fc" id="L152">        semSnapSB.append(String.format(&quot;Date: %s%nCourses:%n&quot;, this.date));</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">        for (Course course : courseList) {</span>
+<span class="fc" id="L154">            semSnapSB.append(String.format(&quot;%s%n&quot;, course.getCourseName()));</span>
+<span class="fc" id="L155">        }</span>
+<span class="fc" id="L156">        return semSnapSB.toString();</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
